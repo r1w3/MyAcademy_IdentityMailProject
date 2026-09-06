@@ -1,41 +1,249 @@
-﻿
-@model List<UserMessage>
+﻿@model List<UserMessage>
 @{
     ViewData["Title"] = "Index";
 }
 
-<h1>Merhaba, @ViewBag.fullName</h1>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-<h3>Gelen Mesajlar</h3>
-
-<table class="table table-bordered table-hover">
-    <tr>
-        <th>Gönderen Ad Soyad</th>
-        <th>Email</th>
-        <th>Konu</th>
-        <th>Tarih</th>
-        <th>İşlemler</th>
-    </tr>
-
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>@item.Sender.FirstName @item.Sender.LastName</td>
-            <td>@item.Sender.Email</td>
-            <td>@item.Subject</td>
-            <td>@item.SendDate</td>
-            <td>
-                <a href="/Message/MailDetail/@item.Id" class="btn btn-outline-info">Mail'i Görüntüle</a>
-                <a href="#" class="btn btn-outline-danger">Sil</a>
-            </td>
-        </tr>
+<style>
+    :root {
+        --navy: #1c2333;
+        --border: #e4e6eb;
+        --text-muted: #8a8f98;
     }
 
-</table>
+    .main {
+        padding: 24px 0;
+    }
 
+    .greet {
+        font-size: 15px;
+        margin-bottom: 2px;
+    }
 
-<a href="/Message/SendMail" class="btn btn-outline-dark">Yeni Mail Gönder</a>
+    .page-title {
+        font-size: 15px;
+        color: #6b7280;
+        margin-bottom: 16px;
+    }
 
+    .mail-shell {
+        display: flex;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        min-height: 500px;
+    }
 
+    .mail-list {
+        width: 420px;
+        min-width: 300px;
+        border-right: 1px solid var(--border);
+        overflow-y: auto;
+    }
 
+    .mail-list-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+        color: var(--text-muted);
+    }
 
+    .mail-search {
+        position: relative;
+        flex: 1;
+        max-width: 220px;
+    }
+
+        .mail-search i {
+            position: absolute;
+            left: 9px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            color: #9aa0aa;
+        }
+
+        .mail-search input {
+            width: 100%;
+            padding: 6px 10px 6px 28px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 12.5px;
+            outline: none;
+            background: #f7f8fa;
+            transition: border-color .15s ease, background .15s ease;
+        }
+
+            .mail-search input:focus {
+                border-color: var(--navy);
+                background: #fff;
+            }
+
+    .mail-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+    }
+
+        .mail-item:hover {
+            background: #f8f9fb;
+        }
+
+    .mail-avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #e4e6eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 600;
+        color: #4b5563;
+        flex-shrink: 0;
+    }
+
+    .mail-item-body {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .mail-top-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .mail-sender {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #1c2333;
+    }
+
+    .mail-date {
+        font-size: 11.5px;
+        color: var(--text-muted);
+        white-space: nowrap;
+    }
+
+    .mail-subject {
+        font-size: 13px;
+        color: #1c2333;
+        margin-top: 2px;
+    }
+
+    .mail-snippet {
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin-top: 2px;
+    }
+
+    .mail-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex-shrink: 0;
+    }
+
+    .mail-content {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        color: var(--text-muted);
+    }
+
+        .empty-state i {
+            font-size: 38px;
+            color: #d1d5db;
+        }
+
+        .empty-state span {
+            font-size: 13.5px;
+        }
+</style>
+
+<div class="main">
+    <div class="greet">Merhaba, <strong>@ViewBag.fullName</strong></div>
+    <div class="page-title">Gelen Mesajlar</div>
+
+    <div class="mail-shell">
+
+        <!-- SOL: MAIL LİSTESİ -->
+        <div class="mail-list">
+            <div class="mail-list-header">
+                <span>@Model.Count mesaj</span>
+                <div class="mail-search">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="mailSearchInput" placeholder="Mail ara..." onkeyup="filterMails()">
+                </div>
+            </div>
+
+            @foreach (var item in Model)
+            {
+                var initials = $"{item.Sender.FirstName[0]}{item.Sender.LastName[0]}".ToUpper();
+
+                <div class="mail-item"
+                     data-sender="@item.Sender.FirstName.ToLower() @item.Sender.LastName.ToLower()"
+                     data-subject="@item.Subject.ToLower()"
+                     data-email="@item.Sender.Email.ToLower()">
+                    <div class="mail-avatar">@initials</div>
+                    <div class="mail-item-body">
+                        <div class="mail-top-row">
+                            <span class="mail-sender">@item.Sender.FirstName @item.Sender.LastName</span>
+                            <span class="mail-date">@item.SendDate</span>
+                        </div>
+                        <div class="mail-subject">@item.Subject</div>
+                        <div class="mail-snippet">@item.Sender.Email</div>
+                    </div>
+                    <div class="mail-actions">
+                        <a href="/Message/MailDetail/@item.Id" class="btn btn-outline-info btn-sm">Görüntüle</a>
+                        <a href="#" class="btn btn-outline-danger btn-sm">Sil</a>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- SAĞ: BOŞ PANEL -->
+        <div class="mail-content">
+            <div class="empty-state">
+                <i class="bi bi-envelope-open"></i>
+                <span>Görüntülemek için bir mesaj seçin</span>
+            </div>
+        </div>
+
+    </div>
+
+    <a href="/Message/SendMail" class="btn btn-outline-dark mt-3">Yeni Mail Gönder</a>
+</div>
+
+<script>
+    function filterMails() {
+        var query = document.getElementById('mailSearchInput').value.toLowerCase();
+        var items = document.querySelectorAll('.mail-item');
+
+        items.forEach(function (item) {
+            var sender = item.getAttribute('data-sender');
+            var subject = item.getAttribute('data-subject');
+            var email = item.getAttribute('data-email');
+
+            var match = sender.includes(query) || subject.includes(query) || email.includes(query);
+            item.style.display = match ? 'flex' : 'none';
+        });
+    }
+</script>

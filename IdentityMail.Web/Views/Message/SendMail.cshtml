@@ -6,21 +6,29 @@
 
 <h1>Yeni Mail Gönder</h1>
 
-<form method="post">
-    <label>Alıcı Mail</label>
-    <input type="text" asp-for="ReceiverMail" class="form-control" required />
-    <br />
-    <label>Konu</label>
-    <input type="text" asp-for="Subject" class="form-control" required />
-    <br />
-    <label>Mail İçeriği</label>
-    <textarea type="text" asp-for="Body" class="form-control" required rows="10" >
-
-    </textarea>
-    <br />
-    
-    <span class="text-danger">@Html.ValidationSummary()</span>
-
-    <button class="btn btn-dark">Gönder</button>
-
-</form>
+<div class="modal fade" id="sendMailModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Yeni Mail Gönder</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" asp-controller="Message" asp-action="SendMail">
+                <div class="modal-body">
+                    <label>Alıcı Mail</label>
+                    <input type="text" name="ReceiverMail" class="form-control" required />
+                    <br />
+                    <label>Konu</label>
+                    <input type="text" name="Subject" class="form-control" required />
+                    <br />
+                    <label>Mail İçeriği</label>
+                    <textarea name="Body" class="form-control" required rows="6"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Vazgeç</button>
+                    <button type="submit" class="btn btn-dark">Gönder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

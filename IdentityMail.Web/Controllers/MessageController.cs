@@ -12,7 +12,7 @@ namespace IdentityMail.Web.Controllers
     public class MessageController(UserManager<AppUser> _userManager,
                                    AppDbContext _context) : Controller
     {
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int?  id)
         {
             var user = await _userManager.FindByNameAsync(User.Identity.Name);
 
@@ -57,7 +57,7 @@ namespace IdentityMail.Web.Controllers
         }
 
 
-        public async Task<IActionResult> MailDetail(int id)
+        public async Task<IActionResult> MailDetail(int? id)
         {
             var message = await _context.UserMessages.Include(x => x.Sender).FirstOrDefaultAsync(x => x.Id == id);
 

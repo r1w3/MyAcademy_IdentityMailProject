@@ -212,7 +212,7 @@
                         <div class="mail-snippet">@item.Sender.Email</div>
                     </div>
                     <div class="mail-actions">
-                        <a href="/Message/MailDetail/@item.Id" class="btn btn-outline-info btn-sm">Görüntüle</a>
+                        <a href="/Message/Index/@item.Id" class="btn btn-outline-info btn-sm">Görüntüle</a>
                         <a href="#" class="btn btn-outline-danger btn-sm">Sil</a>
                     </div>
                 </div>
@@ -221,15 +221,36 @@
 
         <!-- SAĞ: BOŞ PANEL -->
         <div class="mail-content">
-            <div class="empty-state">
-                <i class="bi bi-envelope-open"></i>
-                <span>Görüntülemek için bir mesaj seçin</span>
-            </div>
+            @if (ViewBag.SelectedMail == null)
+            {
+                <div class="empty-state">
+                    <i class="bi bi-envelope-open"></i>
+                    <span>Görüntülemek için bir mesaj seçin</span>
+                </div>
+            }
+            else
+            {
+                var selected = (UserMessage)ViewBag.SelectedMail;
+                var initials = $"{selected.Sender.FirstName[0]}{selected.Sender.LastName[0]}".ToUpper();
+                <div class="mail-detail" style="display:flex;">
+                    <div class="mail-detail-header">
+                        <div class="mail-detail-subject">@selected.Subject</div>
+                        <div class="mail-detail-meta">
+                            <div class="mail-avatar">@initials</div>
+                            <div>
+                                <div class="meta-name">@selected.Sender.FirstName @selected.Sender.LastName</div>
+                                <div class="meta-email">@selected.Sender.Email</div>
+                            </div>
+                            <div class="meta-date">@selected.SendDate</div>
+                        </div>
+                    </div>
+                    <div class="mail-detail-body">@selected.Body</div>
+                </div>
+            }
         </div>
-
     </div>
 
-    <a href="/Message/SendMail" class="btn btn-outline-dark mt-3">Yeni Mail Gönder</a>
+  @*   <a href="/Message/SendMail" class="btn btn-outline-dark mt-3">Yeni Mail Gönder</a> *@
 </div>
 
 <script>

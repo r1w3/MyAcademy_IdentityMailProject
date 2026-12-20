@@ -1,0 +1,171 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model List<UserMessage>
+@{
+    ViewData["Title"] = "Çöp Kutusu";
+    var selected = ViewBag.SelectedMail as UserMessage;
+    string[] palettes = {
+        "from-rose-400 to-orange-300",
+        "from-violet-500 to-fuchsia-400",
+        "from-sky-500 to-cyan-300",
+        "from-emerald-500 to-lime-300",
+        "from-amber-500 to-yellow-300"
+    };
+}
+
+<style>
+    .paper {
+        background-color: #fffdf8;
+    }
+
+    .paper-body {
+        font-family: Georgia, 'Times New Roman', serif;
+        line-height: 1.9;
+        white-space: pre-line;
+    }
+
+    .postmark {
+        transform: rotate(-12deg);
+    }
+
+    .mail-card {
+        transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+        .mail-card:hover {
+            transform: translateX(3px);
+        }
+
+        .mail-card.is-active {
+            transform: translateX(8px);
+        }
+</style>
+
+<div class="mb-5">
+    <h1 class="text-xl font-bold text-slate-800">Çöp Kutusu</h1>
+    <p class="text-sm text-slate-400">Çöpte <span class="font-semibold text-slate-600">@Model.Count</span> mektup var</p>
+</div>
+
+<div class="flex flex-col lg:flex-row gap-6" style="height: calc(100vh - 170px); min-height: 520px;">
+
+    <!-- SOL: KARTLAR -->
+    <div class="lg:w-96 shrink-0 flex flex-col min-h-0">
+        <div class="relative mb-3">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+            </svg>
+            <input type="text" id="mailSearchInput" onkeyup="filterMails()" placeholder="Çöp kutusunda ara..."
+                   class="w-full pl-9 pr-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition" />
+        </div>
+
+        <div class="flex-1 overflow-y-auto space-y-3 pr-2 pb-2">
+            @if (!Model.Any())
+            {
+                <div class="text-center text-sm text-slate-400 py-10">Çöp kutusu boş.</div>
+            }
+
+            @foreach (var item in Model)
+            {
+                var isActive = selected != null && selected.Id == item.Id;
+                var initials = $"{item.Sender.FirstName[0]}{item.Sender.LastName[0]}".ToUpper();
+                var grad = palettes[item.SenderId % palettes.Length];
+
+                <a href="/Message/Trash/@item.Id"
+                   class="mail-card @(isActive ? "is-active" : "") block rounded-2xl p-4 border bg-white @(isActive ? "border-slate-900 shadow-lg" : "border-slate-200 hover:shadow-md")"
+                   data-sender="@item.Sender.FirstName.ToLower() @item.Sender.LastName.ToLower()"
+                   data-subject="@item.Subject.ToLower()"
+                   data-email="@item.Sender.Email.ToLower()">
+                    <div class="flex items-start gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br @grad text-white font-bold text-sm flex items-center justify-center shadow shrink-0 opacity-70">
+                            @initials
+                        </div>
+
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-sm font-medium text-slate-500 truncate">@item.Sender.FirstName @item.Sender.LastName</span>
+                                <span class="text-[11px] text-slate-400 whitespace-nowrap">@item.SendDate.ToString("dd MMM")</span>
+                            </div>
+                            <p class="text-[13px] text-slate-500 truncate mt-0.5">@item.Subject</p>
+                            <p class="text-xs text-slate-400 truncate mt-0.5">@item.Body</p>
+                        </div>
+                    </div>
+                </a>
+            }
+        </div>
+    </div>
+
+    <!-- SAĞ: MEKTUP -->
+    <div class="flex-1 min-w-0 min-h-0">
+        @if (selected == null)
+        {
+            <div class="h-full rounded-3xl border-2 border-dashed border-slate-200 flex flex-col items-center justify-center text-slate-400 gap-3">
+                <svg class="w-20 h-20 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                <p class="text-sm">Görmek için bir mektup seç</p>
+            </div>
+        }
+        else
+        {
+            var sInitials = $"{selected.Sender.FirstName[0]}{selected.Sender.LastName[0]}".ToUpper();
+            var sGrad = palettes[selected.SenderId % palettes.Length];
+
+            <div class="paper h-full rounded-3xl border border-amber-100 shadow-xl flex flex-col overflow-hidden">
+
+                <div class="px-8 pt-7 pb-5 border-b-2 border-dashed border-slate-200 relative">
+                    <div class="postmark absolute top-5 right-6 w-20 h-20 rounded-full border-2 border-dashed border-slate-300 flex flex-col items-center justify-center text-slate-400">
+                        <span class="text-xl font-bold leading-none">@selected.SendDate.ToString("dd")</span>
+                        <span class="text-[10px] tracking-widest mt-1">@selected.SendDate.ToString("MMM").ToUpper()</span>
+                        <span class="text-[9px]">@selected.SendDate.ToString("yyyy")</span>
+                    </div>
+
+                    <p class="text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-2">Konu</p>
+                    <h2 class="text-2xl text-slate-900 pr-28" style="font-family: Georgia, serif;">@selected.Subject</h2>
+
+                    <div class="flex items-center gap-3 mt-5">
+                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br @sGrad text-white font-bold text-sm flex items-center justify-center shadow">
+                            @sInitials
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-slate-800 leading-tight">@selected.Sender.FirstName @selected.Sender.LastName</p>
+                            <p class="text-xs text-slate-400">@selected.Sender.Email · @selected.SendDate.ToString("HH:mm")</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="paper-body flex-1 overflow-y-auto px-8 py-6 text-slate-700 text-[15px]">@selected.Body</div>
+
+                <div class="px-8 py-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-400">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                        Çöp kutusunda
+                    </div>
+
+                    <form method="post" asp-controller="Message" asp-action="Restore">
+                        <input type="hidden" name="id" value="@selected.Id" />
+                        <button type="submit" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50 text-xs font-medium text-emerald-600 hover:bg-emerald-100 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a5 5 0 010 10H9M3 10l4-4m-4 4l4 4" />
+                            </svg>
+                            Geri yükle
+                        </button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    function filterMails() {
+        var q = document.getElementById('mailSearchInput').value.toLowerCase();
+        document.querySelectorAll('.mail-card').forEach(function (c) {
+            var m = c.dataset.sender.includes(q) || c.dataset.subject.includes(q) || c.dataset.email.includes(q);
+            c.style.display = m ? 'block' : 'none';
+        });
+    }
+</script>

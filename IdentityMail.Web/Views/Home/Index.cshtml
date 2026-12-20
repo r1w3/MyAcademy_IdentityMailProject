@@ -1,8 +1,366 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Mailium";
+    Layout = null;
+    var loggedIn = User.Identity?.IsAuthenticated == true;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mailium - Posta kutun, bir mektup kadar samimi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+            html {
+                scroll-behavior: smooth;
+            }
+    </style>
+</head>
+<body class="bg-white text-slate-800 antialiased">
+
+    <!-- ÜST MENÜ -->
+    <header class="sticky top-0 z-30 bg-white/80 backdrop-blur border-b border-slate-200/70">
+        <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2.5">
+                <span class="w-9 h-9 rounded-xl bg-slate-900 text-white font-bold flex items-center justify-center shadow-md">M</span>
+                <span class="text-lg font-bold tracking-tight text-slate-900">Mailium</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-500">
+                <a href="#ozellikler" class="hover:text-slate-900 transition">Özellikler</a>
+                <a href="#nasil" class="hover:text-slate-900 transition">Nasıl çalışır?</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                @if (loggedIn)
+                {
+                    <a href="/Message/Index"
+                       class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-md transition">
+                        Posta kutuna git
+                    </a>
+                }
+                else
+                {
+                    <a href="/Auth/Login"
+                       class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+                        Giriş yap
+                    </a>
+                    <a href="/Auth/Register"
+                       class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-md transition">
+                        Kayıt ol
+                    </a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-amber-50/70 via-white to-white">
+        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-rose-200/40 blur-3xl"></div>
+        <div class="absolute top-20 -right-24 w-96 h-96 rounded-full bg-sky-200/40 blur-3xl"></div>
+
+        <div class="relative max-w-6xl mx-auto px-5 pt-16 pb-20 lg:pt-24 lg:pb-28 grid lg:grid-cols-2 gap-14 items-center">
+
+            <div>
+                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-600 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    Sade, hızlı ve düzenli posta kutusu
+                </span>
+
+                <h1 class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.1]"
+                    style="font-family: Georgia, 'Times New Roman', serif;">
+                    Posta kutun,<br />
+                    bir <span class="text-rose-500">mektup</span> kadar samimi.
+                </h1>
+
+                <p class="mt-6 text-lg text-slate-500 leading-relaxed max-w-xl">
+                    Mailium ile mesajlarını oku, kategorilere ayır, önemli olanları yıldızla ve saniyeler içinde yanıtla. Gürültü yok, sadece senin mektupların.
+                </p>
+
+                <div class="mt-8 flex flex-wrap items-center gap-3">
+                    @if (loggedIn)
+                    {
+                        <a href="/Message/Index"
+                           class="px-7 py-3.5 rounded-2xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-lg hover:shadow-xl transition active:scale-[0.98]">
+                            Posta kutuna git
+                        </a>
+                    }
+                    else
+                    {
+                        <a href="/Auth/Register"
+                           class="px-7 py-3.5 rounded-2xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 shadow-lg hover:shadow-xl transition active:scale-[0.98]">
+                            Ücretsiz kayıt ol
+                        </a>
+                        <a href="/Auth/Login"
+                           class="px-7 py-3.5 rounded-2xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+                            Giriş yap
+                        </a>
+                    }
+                </div>
+
+                <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-400">
+                    <span class="flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                        Okundu bilgisi
+                    </span>
+                    <span class="flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                        Kategoriler
+                    </span>
+                    <span class="flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                        Geri yüklenebilen çöp kutusu
+                    </span>
+                </div>
+            </div>
+
+            <!-- GELEN KUTUSU ÖNİZLEMESİ -->
+            <div class="relative">
+                <div class="absolute -top-5 -left-4 z-10 hidden sm:flex items-center gap-2 px-3 py-2 rounded-2xl bg-white border border-slate-200 shadow-lg text-xs font-semibold text-slate-700">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                    2 okunmamış mektup
+                </div>
+
+                <div class="absolute -bottom-5 -right-3 z-10 hidden sm:flex items-center gap-2 px-3 py-2 rounded-2xl bg-white border border-slate-200 shadow-lg text-xs font-semibold text-slate-700">
+                    <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                    </svg>
+                    Önemli olarak işaretlendi
+                </div>
+
+                <div class="rounded-3xl bg-white border border-slate-200 shadow-2xl p-4">
+                    <div class="flex items-center gap-1.5 mb-3 px-1">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-300"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-300"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-300"></span>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <!-- Kartlar -->
+                        <div class="w-5/12 space-y-2.5">
+                            <div class="rounded-2xl p-3 border border-slate-900 bg-white shadow-md translate-x-1">
+                                <div class="flex items-start gap-2.5">
+                                    <div class="relative shrink-0">
+                                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-400 to-orange-300 text-white text-xs font-bold flex items-center justify-center">AY</div>
+                                        <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white"></span>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-bold text-slate-900 truncate">Ayşe Yılmaz</p>
+                                        <p class="text-[11px] font-semibold text-slate-700 truncate">Proje teslim tarihi</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="rounded-2xl p-3 border border-slate-200 bg-white">
+                                <div class="flex items-start gap-2.5">
+                                    <div class="relative shrink-0">
+                                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-400 text-white text-xs font-bold flex items-center justify-center">MK</div>
+                                        <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white"></span>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-bold text-slate-900 truncate">Mehmet Kaya</p>
+                                        <p class="text-[11px] font-semibold text-slate-700 truncate">Fatura bilgileri</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="rounded-2xl p-3 border border-slate-200 bg-white">
+                                <div class="flex items-start gap-2.5">
+                                    <div class="shrink-0 w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-cyan-300 text-white text-xs font-bold flex items-center justify-center">DE</div>
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-medium text-slate-600 truncate">Destek Ekibi</p>
+                                        <p class="text-[11px] text-slate-500 truncate">Talebiniz kapatıldı</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mektup -->
+                        <div class="flex-1 rounded-2xl bg-[#fffdf8] border border-amber-100 p-4 relative min-h-[260px]">
+                            <div class="absolute top-3 right-3 w-14 h-14 rounded-full border-2 border-dashed border-slate-300 -rotate-12 flex flex-col items-center justify-center text-slate-400">
+                                <span class="text-sm font-bold leading-none">@DateTime.Now.ToString("dd")</span>
+                                <span class="text-[8px] tracking-widest mt-0.5">@DateTime.Now.ToString("MMM").ToUpper()</span>
+                            </div>
+
+                            <p class="text-[9px] uppercase tracking-[0.2em] text-slate-400 mb-1">Konu</p>
+                            <p class="text-base text-slate-900 pr-16" style="font-family: Georgia, serif;">Proje teslim tarihi</p>
+
+                            <div class="flex items-center gap-2 mt-3 pb-3 border-b-2 border-dashed border-slate-200">
+                                <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-rose-400 to-orange-300 text-white text-[10px] font-bold flex items-center justify-center">AY</div>
+                                <p class="text-[11px] font-semibold text-slate-700">Ayşe Yılmaz</p>
+                            </div>
+
+                            <p class="mt-3 text-[12px] leading-relaxed text-slate-600" style="font-family: Georgia, serif;">
+                                Merhaba, Cuma gününe kadar teslim edilmesi gereken rapor için son durumu paylaşabilir misin? Toplantıda bu konuyu konuşmamız gerekiyor.
+                            </p>
+                            <p class="mt-2 text-[12px] text-slate-600" style="font-family: Georgia, serif;">Teşekkürler,<br />Ayşe</p>
+
+                            <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+                                <span class="px-2 py-1 rounded-lg bg-slate-900 text-white text-[10px] font-semibold">Yanıtla</span>
+                                <span class="text-[10px] text-slate-400">İş</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ÖZELLİKLER -->
+    <section id="ozellikler" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-5">
+            <div class="max-w-2xl mx-auto text-center mb-14">
+                <p class="text-sm font-semibold text-rose-500 mb-2">Özellikler</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900" style="font-family: Georgia, 'Times New Roman', serif;">
+                    İhtiyacın olan her şey, yerli yerinde
+                </h2>
+                <p class="mt-4 text-slate-500">Mailium gereksiz karmaşıklık olmadan günlük posta işlerini kolaylaştırır.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                <div class="rounded-3xl border border-slate-200 bg-white p-6 hover:shadow-xl hover:-translate-y-1 transition duration-200">
+                    <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" /></svg>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-1.5">Gelen ve gönderilen kutusu</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Aldığın ve gönderdiğin tüm mesajlar iki panelli sade bir görünümde. Listeden seç, sağda hemen oku.</p>
+                </div>
+
+                <div class="rounded-3xl border border-slate-200 bg-white p-6 hover:shadow-xl hover:-translate-y-1 transition duration-200">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-500 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" /></svg>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-1.5">Önemli mesajlar</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Kaçırmak istemediğin mektupları yıldızla, tek tıkla Önemli Mesajlar ekranında topla.</p>
+                </div>
+
+                <div class="rounded-3xl border border-slate-200 bg-white p-6 hover:shadow-xl hover:-translate-y-1 transition duration-200">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a1.99 1.99 0 011.414.586l7 7a2 2 0 010 2.828l-5 5a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z" /></svg>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-1.5">Kategoriler</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">İş, Kişisel, Fatura gibi kategorilerle mesajlarını düzenle, istediğin kategoriyi tek tıkla filtrele.</p>
+                </div>
+
+                <div class="rounded-3xl border border-slate-200 bg-white p-6 hover:shadow-xl hover:-translate-y-1 transition duration-200">
+                    <div class="w-11 h-11 rounded-2xl bg-violet-100 text-violet-600 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" /></svg>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-1.5">Arama ve filtreleme</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Gönderen, konu, tarih aralığı veya okunma durumuna göre ara. Sayfalama ile uzun listeler de rahat.</p>
+                </div>
+
+                <div class="rounded-3xl border border-slate-200 bg-white p-6 hover:shadow-xl hover:-translate-y-1 transition duration-200">
+                    <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-1.5">Çöp kutusu ve geri yükleme</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Yanlışlıkla sildin mi? Mesajlar önce çöp kutusuna gider, istediğin zaman geri yükleyebilirsin.</p>
+                </div>
+
+                <div class="rounded-3xl border border-slate-200 bg-white p-6 hover:shadow-xl hover:-translate-y-1 transition duration-200">
+                    <div class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                    </div>
+                    <h3 class="font-bold text-slate-900 mb-1.5">Okundu bilgisi</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Gönderdiğin mektubun okunup okunmadığını gör, okunmamış mesaj sayısını sol menüde takip et.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NASIL ÇALIŞIR -->
+    <section id="nasil" class="py-20 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-5">
+            <div class="max-w-2xl mx-auto text-center mb-14">
+                <p class="text-sm font-semibold text-rose-500 mb-2">Nasıl çalışır?</p>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900" style="font-family: Georgia, 'Times New Roman', serif;">
+                    Üç adımda başla
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="relative rounded-3xl bg-white border border-slate-200 p-7">
+                    <span class="w-10 h-10 rounded-xl bg-slate-900 text-white font-bold flex items-center justify-center mb-4">1</span>
+                    <h3 class="font-bold text-slate-900 mb-1.5">Hesabını oluştur</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Adını, e-postanı ve şifreni gir. Saniyeler içinde posta kutun hazır.</p>
+                </div>
+
+                <div class="relative rounded-3xl bg-white border border-slate-200 p-7">
+                    <span class="w-10 h-10 rounded-xl bg-slate-900 text-white font-bold flex items-center justify-center mb-4">2</span>
+                    <h3 class="font-bold text-slate-900 mb-1.5">Mektup gönder</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">"Yeni Mesaj" ile sistemdeki herhangi bir kullanıcıya konu ve içerik yazarak mesaj gönder.</p>
+                </div>
+
+                <div class="relative rounded-3xl bg-white border border-slate-200 p-7">
+                    <span class="w-10 h-10 rounded-xl bg-slate-900 text-white font-bold flex items-center justify-center mb-4">3</span>
+                    <h3 class="font-bold text-slate-900 mb-1.5">Düzenli tut</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">Kategorile, yıldızla, yanıtla ya da çöpe at. Posta kutun hep temiz kalsın.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ÇAĞRI BANDI -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-5">
+            <div class="relative overflow-hidden rounded-3xl bg-slate-900 px-8 py-14 text-center shadow-2xl">
+                <div class="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-rose-500/20 blur-3xl"></div>
+                <div class="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-sky-500/20 blur-3xl"></div>
+
+                <h2 class="relative text-3xl sm:text-4xl font-bold text-white" style="font-family: Georgia, 'Times New Roman', serif;">
+                    İlk mektubunu bugün gönder
+                </h2>
+                <p class="relative mt-4 text-slate-300 max-w-xl mx-auto">Mailium ile posta kutun artık daha düzenli, daha hızlı ve daha sade.</p>
+
+                <div class="relative mt-8 flex flex-wrap items-center justify-center gap-3">
+                    @if (loggedIn)
+                    {
+                        <a href="/Message/Index"
+                           class="px-7 py-3.5 rounded-2xl text-sm font-semibold bg-white text-slate-900 hover:bg-slate-100 transition active:scale-[0.98]">
+                            Posta kutuna git
+                        </a>
+                    }
+                    else
+                    {
+                        <a href="/Auth/Register"
+                           class="px-7 py-3.5 rounded-2xl text-sm font-semibold bg-white text-slate-900 hover:bg-slate-100 transition active:scale-[0.98]">
+                            Ücretsiz kayıt ol
+                        </a>
+                        <a href="/Auth/Login"
+                           class="px-7 py-3.5 rounded-2xl text-sm font-semibold text-white border border-white/30 hover:bg-white/10 transition">
+                            Giriş yap
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALT BİLGİ -->
+    <footer class="border-t border-slate-200 bg-white">
+        <div class="max-w-6xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center">M</span>
+                <span class="font-semibold text-slate-600">Mailium</span>
+                <span>© @DateTime.Now.Year</span>
+            </div>
+
+            <div class="flex items-center gap-5">
+                @if (loggedIn)
+                {
+                    <a href="/Message/Index" class="hover:text-slate-700 transition">Posta kutusu</a>
+                }
+                else
+                {
+                    <a href="/Auth/Login" class="hover:text-slate-700 transition">Giriş yap</a>
+                    <a href="/Auth/Register" class="hover:text-slate-700 transition">Kayıt ol</a>
+                }
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

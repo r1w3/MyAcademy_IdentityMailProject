@@ -1,0 +1,63 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+@model AppUser
+
+<div class="container mt-4" style="max-width:600px">
+    <div class="card shadow-sm">
+        <div class="card-header"><h5 class="mb-0">Profilim</h5></div>
+        <div class="card-body">
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">@TempData["Success"]</div>
+            }
+
+            <form asp-action="Index" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="FirstName" class="form-label">Ad</label>
+                        <input asp-for="FirstName" class="form-control" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="LastName" class="form-label">Soyad</label>
+                        <input asp-for="LastName" class="form-control" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="UserName" class="form-label">Kullanıcı adı</label>
+                    <input asp-for="UserName" class="form-control" readonly />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">E-posta</label>
+                    <input asp-for="Email" class="form-control" readonly />
+                </div>
+
+                <hr />
+                <p class="text-muted small">Şifreyi değiştirmek istemiyorsan boş bırak.</p>
+
+                <div class="mb-3">
+                    <label name="Password"class="form-label">Yeni şifre</label>
+                    <input name="Password" type="password" class="form-control" autocomplete="new-password" />
+                </div>
+                <div class="mb-3">
+                    <label name="ConfirmPassword" class="form-label">Yeni şifre (tekrar)</label>
+                    <input name="ConfirmPassword" type="password" class="form-control" autocomplete="new-password" />
+                    <span name="ConfirmPassword" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Kaydet</button>
+            </form>
+        </div>
+    </div>
+</div>

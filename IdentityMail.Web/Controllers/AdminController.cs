@@ -6,11 +6,12 @@ namespace IdentityMail.Web.Controllers
 {
 
 
- 
+    [Authorize(Roles = "Admin")]
     public class AdminController : Controller
     {
         public IActionResult Index()
         {
+            ViewBag.Name = "Emir";
             return View();
         }
 

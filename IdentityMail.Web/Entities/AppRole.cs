@@ -2,7 +2,11 @@
 
 namespace IdentityMail.Web.Entities
 {
-    public class AppRole: IdentityRole<int>
+    public class AppRole : IdentityRole<int>
     {
+
+
+
+
     }
 }

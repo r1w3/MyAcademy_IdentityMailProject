@@ -15,7 +15,7 @@ namespace IdentityMail.Web.Components
 
             ViewBag.unreadCount = await _context.UserMessages
                 .CountAsync(x => x.ReceiverId == user.Id && !x.IsRead && !x.IsDeleted);
-
+            ViewBag.userId = user.Id;
             return View();
         }
     }

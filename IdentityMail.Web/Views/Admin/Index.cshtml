@@ -7,3 +7,539 @@
 }
 
 <h1>ADMİN PANELİNE HOŞGELDİN @ViewBag.Name </h1>
+
+
+<style>
+    html {
+        scroll-behavior: smooth;
+    }
+
+    details > summary {
+        list-style: none;
+        cursor: pointer;
+    }
+
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+</style>
+
+<!-- BAŞLIK + HIZLI GEÇİŞ -->
+<div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div>
+        <h1 class="text-xl font-bold text-slate-800">Yönetim Paneli</h1>
+        <p class="text-sm text-slate-400">Sistemin genel durumu, kullanıcılar ve şikayetler</p>
+    </div>
+    <div class="flex items-center gap-2 text-xs font-semibold">
+        <a href="#genel" class="px-3.5 py-2 rounded-full bg-slate-900 text-white">Genel bakış</a>
+        <a href="#kullanicilar" class="px-3.5 py-2 rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">Kullanıcılar</a>
+        <a href="#sikayetler" class="px-3.5 py-2 rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition flex items-center gap-1.5">
+            Şikayetler
+            <span class="min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">2</span>
+        </a>
+    </div>
+</div>
+
+<!-- ================= GENEL BAKIŞ ================= -->
+<section id="genel" class="scroll-mt-6">
+
+    <!-- İstatistik kartları -->
+    <div class="grid grid-cols-2 xl:grid-cols-3 gap-4 mb-6">
+        <div class="rounded-2xl bg-white border border-slate-200 border-l-4 border-l-slate-400 p-5 shadow-sm">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Toplam kullanıcı</p>
+            <p class="text-3xl font-bold text-slate-800 mt-2">128</p>
+            <p class="text-xs text-slate-400 mt-1">12 pasif hesap</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-slate-200 border-l-4 border-l-emerald-400 p-5 shadow-sm">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Aktif kullanıcı</p>
+            <p class="text-3xl font-bold text-slate-800 mt-2">116</p>
+            <p class="text-xs text-emerald-600 mt-1 font-medium">%91 aktif</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-slate-200 border-l-4 border-l-sky-400 p-5 shadow-sm">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Toplam mesaj</p>
+            <p class="text-3xl font-bold text-slate-800 mt-2">2.431</p>
+            <p class="text-xs text-slate-400 mt-1">tüm zamanlar</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-slate-200 border-l-4 border-l-violet-400 p-5 shadow-sm">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Bugün gönderilen</p>
+            <p class="text-3xl font-bold text-slate-800 mt-2">47</p>
+            <p class="text-xs text-slate-400 mt-1">dünden +8</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-slate-200 border-l-4 border-l-rose-400 p-5 shadow-sm">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Okunmamış mesaj</p>
+            <p class="text-3xl font-bold text-slate-800 mt-2">312</p>
+            <p class="text-xs text-slate-400 mt-1">henüz açılmadı</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-slate-200 border-l-4 border-l-amber-400 p-5 shadow-sm">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Çöp kutusundaki</p>
+            <p class="text-3xl font-bold text-slate-800 mt-2">89</p>
+            <p class="text-xs text-slate-400 mt-1">çöpe taşınmış</p>
+        </div>
+    </div>
+
+    <!-- Mesaj istatistikleri -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+
+        <!-- Son 7 gün -->
+        <div class="lg:col-span-2 rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-sm font-bold text-slate-800">Son 7 günde gönderilen mesajlar</h2>
+                <span class="text-xs text-slate-400">Toplam <span class="font-semibold text-slate-600">323</span></span>
+            </div>
+
+            <div class="flex items-end gap-3 h-44">
+                <div class="flex-1 h-full flex flex-col justify-end items-center gap-1.5">
+                    <span class="text-[11px] font-semibold text-slate-500">32</span>
+                    <div class="w-full rounded-t-lg bg-slate-200" style="height:48%"></div>
+                    <span class="text-[11px] text-slate-400">Pzt</span>
+                </div>
+                <div class="flex-1 h-full flex flex-col justify-end items-center gap-1.5">
+                    <span class="text-[11px] font-semibold text-slate-500">54</span>
+                    <div class="w-full rounded-t-lg bg-slate-200" style="height:80%"></div>
+                    <span class="text-[11px] text-slate-400">Sal</span>
+                </div>
+                <div class="flex-1 h-full flex flex-col justify-end items-center gap-1.5">
+                    <span class="text-[11px] font-semibold text-slate-500">41</span>
+                    <div class="w-full rounded-t-lg bg-slate-200" style="height:61%"></div>
+                    <span class="text-[11px] text-slate-400">Çar</span>
+                </div>
+                <div class="flex-1 h-full flex flex-col justify-end items-center gap-1.5">
+                    <span class="text-[11px] font-semibold text-slate-500">67</span>
+                    <div class="w-full rounded-t-lg bg-slate-200" style="height:100%"></div>
+                    <span class="text-[11px] text-slate-400">Per</span>
+                </div>
+                <div class="flex-1 h-full flex flex-col justify-end items-center gap-1.5">
+                    <span class="text-[11px] font-semibold text-slate-500">59</span>
+                    <div class="w-full rounded-t-lg bg-slate-200" style="height:88%"></div>
+                    <span class="text-[11px] text-slate-400">Cum</span>
+                </div>
+                <div class="flex-1 h-full flex flex-col justify-end items-center gap-1.5">
+                    <span class="text-[11px] font-semibold text-slate-500">23</span>
+                    <div class="w-full rounded-t-lg bg-slate-200" style="height:34%"></div>
+                    <span class="text-[11px] text-slate-400">Cmt</span>
+                </div>
+                <div class="flex-1 h-full flex flex-col justify-end items-center gap-1.5">
+                    <span class="text-[11px] font-bold text-slate-900">47</span>
+                    <div class="w-full rounded-t-lg bg-slate-900" style="height:70%"></div>
+                    <span class="text-[11px] font-semibold text-slate-700">Bugün</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mesaj dağılımı -->
+        <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+            <h2 class="text-sm font-bold text-slate-800 mb-5">Mesaj dağılımı</h2>
+
+            <div class="flex h-3 rounded-full overflow-hidden mb-5">
+                <div class="bg-emerald-400" style="width:83%"></div>
+                <div class="bg-rose-400" style="width:13%"></div>
+                <div class="bg-amber-400" style="width:4%"></div>
+            </div>
+
+            <div class="space-y-3 text-sm">
+                <div class="flex items-center justify-between">
+                    <span class="flex items-center gap-2 text-slate-600"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>Okunmuş</span>
+                    <span class="font-bold text-slate-800">2.030</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="flex items-center gap-2 text-slate-600"><span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>Okunmamış</span>
+                    <span class="font-bold text-slate-800">312</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="flex items-center gap-2 text-slate-600"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Çöp kutusunda</span>
+                    <span class="font-bold text-slate-800">89</span>
+                </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                <span>Kullanıcı başına ortalama</span>
+                <span class="font-semibold text-slate-600">19 mesaj</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- En çok gönderenler + kategoriler -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+            <h2 class="text-sm font-bold text-slate-800 mb-5">En fazla mesaj gönderen kullanıcılar</h2>
+
+            <div class="space-y-4">
+                <div>
+                    <div class="flex items-center justify-between gap-3 mb-1.5">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0">1</span>
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold text-slate-800 truncate">Ayşe Yılmaz</p>
+                                <p class="text-xs text-slate-400 truncate">ayse.yilmaz@@mailium.com</p>
+                            </div>
+                        </div>
+                        <span class="text-sm font-bold text-slate-700">214</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-slate-900" style="width:100%"></div></div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between gap-3 mb-1.5">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0">2</span>
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold text-slate-800 truncate">Mehmet Kaya</p>
+                                <p class="text-xs text-slate-400 truncate">mehmet.kaya@@mailium.com</p>
+                            </div>
+                        </div>
+                        <span class="text-sm font-bold text-slate-700">187</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-slate-900" style="width:87%"></div></div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between gap-3 mb-1.5">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0">3</span>
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold text-slate-800 truncate">Zeynep Demir</p>
+                                <p class="text-xs text-slate-400 truncate">zeynep.demir@@mailium.com</p>
+                            </div>
+                        </div>
+                        <span class="text-sm font-bold text-slate-700">152</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-slate-900" style="width:71%"></div></div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between gap-3 mb-1.5">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-6 h-6 rounded-full bg-slate-300 text-white text-[11px] font-bold flex items-center justify-center shrink-0">4</span>
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold text-slate-800 truncate">Can Öztürk</p>
+                                <p class="text-xs text-slate-400 truncate">can.ozturk@@mailium.com</p>
+                            </div>
+                        </div>
+                        <span class="text-sm font-bold text-slate-700">96</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-slate-400" style="width:45%"></div></div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between gap-3 mb-1.5">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-6 h-6 rounded-full bg-slate-300 text-white text-[11px] font-bold flex items-center justify-center shrink-0">5</span>
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold text-slate-800 truncate">Elif Şahin</p>
+                                <p class="text-xs text-slate-400 truncate">elif.sahin@@mailium.com</p>
+                            </div>
+                        </div>
+                        <span class="text-sm font-bold text-slate-700">71</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-slate-400" style="width:33%"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
+            <h2 class="text-sm font-bold text-slate-800 mb-5">En çok kullanılan kategoriler</h2>
+
+            <div class="space-y-4">
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-sm font-semibold text-slate-700">İş</span>
+                        <span class="text-sm font-bold text-slate-700">428</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-sky-500" style="width:100%"></div></div>
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-sm font-semibold text-slate-700">Fatura</span>
+                        <span class="text-sm font-bold text-slate-700">261</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-amber-500" style="width:61%"></div></div>
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-sm font-semibold text-slate-700">Kişisel</span>
+                        <span class="text-sm font-bold text-slate-700">198</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-emerald-500" style="width:46%"></div></div>
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-sm font-semibold text-slate-700">Okul</span>
+                        <span class="text-sm font-bold text-slate-700">143</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-violet-500" style="width:33%"></div></div>
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-sm font-semibold text-slate-700">Alışveriş</span>
+                        <span class="text-sm font-bold text-slate-700">87</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-rose-500" style="width:20%"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= KULLANICI YÖNETİMİ ================= -->
+<section id="kullanicilar" class="scroll-mt-6 mt-10">
+    <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div>
+            <h2 class="text-lg font-bold text-slate-800">Kullanıcı yönetimi</h2>
+            <p class="text-sm text-slate-400">Kullanıcıları listele, rol ata veya hesabı pasif yap</p>
+        </div>
+
+        <div class="relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+            </svg>
+            <input type="text" placeholder="İsim veya e-posta ara..."
+                   class="w-72 pl-9 pr-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent transition" />
+        </div>
+    </div>
+
+    <div class="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-x-auto">
+        <table class="w-full text-sm">
+            <thead>
+                <tr class="text-left text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-100">
+                    <th class="px-5 py-3 font-semibold">Kullanıcı</th>
+                    <th class="px-5 py-3 font-semibold">Rol</th>
+                    <th class="px-5 py-3 font-semibold">Durum</th>
+                    <th class="px-5 py-3 font-semibold text-center">Gönderilen</th>
+                    <th class="px-5 py-3 font-semibold text-center">Alınan</th>
+                    <th class="px-5 py-3 font-semibold text-right">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+
+                <tr class="bg-slate-50/60">
+                    <td class="px-5 py-3.5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 to-cyan-300 text-white text-sm font-bold flex items-center justify-center shadow">ET</div>
+                            <div>
+                                <p class="font-semibold text-slate-800 leading-tight">Emir Turan <span class="ml-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-slate-200 text-slate-600">Sen</span></p>
+                                <p class="text-xs text-slate-400">emir.turan@@mailium.com</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-5 py-3.5"><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-violet-50 text-violet-600">Admin</span></td>
+                    <td class="px-5 py-3.5"><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-600">Aktif</span></td>
+                    <td class="px-5 py-3.5 text-center font-semibold text-slate-700">128</td>
+                    <td class="px-5 py-3.5 text-center font-semibold text-slate-700">94</td>
+                    <td class="px-5 py-3.5 text-right text-xs text-slate-300">Kendi hesabın</td>
+                </tr>
+
+                <tr class="hover:bg-slate-50/60 transition">
+                    <td class="px-5 py-3.5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-400 to-orange-300 text-white text-sm font-bold flex items-center justify-center shadow">AY</div>
+                            <div>
+                                <p class="font-semibold text-slate-800 leading-tight">Ayşe Yılmaz</p>
+                                <p class="text-xs text-slate-400">ayse.yilmaz@@mailium.com</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-5 py-3.5"><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Kullanıcı</span></td>
+                    <td class="px-5 py-3.5"><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-600">Aktif</span></td>
+                    <td class="px-5 py-3.5 text-center font-semibold text-slate-700">214</td>
+                    <td class="px-5 py-3.5 text-center font-semibold text-slate-700">180</td>
+                    <td class="px-5 py-3.5">
+                        <div class="flex items-center justify-end gap-2">
+                            <button type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 transition">Admin yap</button>
+                            <button type="button" class="px-3 py-1.5 rounded-xl border border-rose-200 text-xs font-medium text-rose-500 hover:bg-rose-50 transition">Pasif yap</button>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr class="hover:bg-slate-50/60 transition">
+                    <td class="px-5 py-3.5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-400 text-white text-sm font-bold flex items-center justify-center shadow">MK</div>
+                            <div>
+                                <p class="font-semibold text-slate-800 leading-tight">Mehmet Kaya</p>
+                                <p class="text-xs text-slate-400">mehmet.kaya@@mailium.com</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-5 py-3.5"><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Kullanıcı</span></td>
+                    <td class="px-5 py-3.5"><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-600">Aktif</span></td>
+                    <td class="px-5 py-3.5 text-center font-semibold text-slate-700">187</td>
+                    <td class="px-5 py-3.5 text-center font-semibold text-slate-700">203</td>
+                    <td class="px-5 py-3.5">
+                        <div class="flex items-center justify-end gap-2">
+                            <button type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 transition">Admin yap</button>
+                            <button type="button" class="px-3 py-1.5 rounded-xl border border-rose-200 text-xs font-medium text-rose-500 hover:bg-rose-50 transition">Pasif yap</button>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr class="hover:bg-slate-50/60 transition">
+                    <td class="px-5 py-3.5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-lime-300 text-white text-sm font-bold flex items-center justify-center shadow">ZD</div>
+                            <div>
+                                <p class="font-semibold text-slate-800 leading-tight">Zeynep Demir</p>
+                                <p class="text-xs text-slate-400">zeynep.demir@@mailium.com</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-5 py-3.5"><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-violet-50 text-violet-600">Admin</span></td>
+                    <td class="px-5 py-3.5"><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-600">Aktif</span></td>
+                    <td class="px-5 py-3.5 text-center font-semibold text-slate-700">152</td>
+                    <td class="px-5 py-3.5 text-center font-semibold text-slate-700">117</td>
+                    <td class="px-5 py-3.5">
+                        <div class="flex items-center justify-end gap-2">
+                            <button type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 transition">Adminliği kaldır</button>
+                            <button type="button" class="px-3 py-1.5 rounded-xl border border-rose-200 text-xs font-medium text-rose-500 hover:bg-rose-50 transition">Pasif yap</button>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr class="hover:bg-slate-50/60 transition">
+                    <td class="px-5 py-3.5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-500 to-yellow-300 text-white text-sm font-bold flex items-center justify-center shadow opacity-60">CÖ</div>
+                            <div>
+                                <p class="font-semibold text-slate-500 leading-tight">Can Öztürk</p>
+                                <p class="text-xs text-slate-400">can.ozturk@@mailium.com</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-5 py-3.5"><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Kullanıcı</span></td>
+                    <td class="px-5 py-3.5"><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-500">Pasif</span></td>
+                    <td class="px-5 py-3.5 text-center font-semibold text-slate-700">96</td>
+                    <td class="px-5 py-3.5 text-center font-semibold text-slate-700">40</td>
+                    <td class="px-5 py-3.5">
+                        <div class="flex items-center justify-end gap-2">
+                            <button type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 transition">Admin yap</button>
+                            <button type="button" class="px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50 text-xs font-medium text-emerald-600 hover:bg-emerald-100 transition">Aktif et</button>
+                        </div>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ================= ŞİKAYET EDİLEN MESAJLAR ================= -->
+<section id="sikayetler" class="scroll-mt-6 mt-10 mb-10">
+    <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div>
+            <h2 class="text-lg font-bold text-slate-800">Şikayet edilen mesajlar</h2>
+            <p class="text-sm text-slate-400">Kullanıcıların bildirdiği mesajları incele ve karar ver</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold">
+            <span class="px-3 py-1.5 rounded-full bg-slate-900 text-white">Tümü 3</span>
+            <span class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600">Bekleyen 2</span>
+            <span class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600">İncelenen 1</span>
+        </div>
+    </div>
+
+    <div class="space-y-4">
+
+        
+
+        <!-- Şikayet 1 -->
+        <div class="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-5 flex flex-wrap items-start justify-between gap-3">
+                <div class="flex items-start gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="font-semibold text-slate-800">Kazandınız! Hemen tıklayın</p>
+                        <p class="text-xs text-slate-400 mt-0.5">
+                            <span class="font-semibold text-slate-600">Can Öztürk</span> gönderdi ·
+                            <span class="font-semibold text-slate-600">Mehmet Kaya</span> şikayet etti · 12 Ara 2026, 14:20
+                        </p>
+                        <span class="inline-block mt-2 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-600">Spam / istenmeyen mesaj</span>
+                    </div>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-500">Bekliyor</span>
+            </div>
+
+            <details class="border-t border-slate-100">
+                <summary class="px-5 py-3 flex items-center justify-between text-xs font-semibold text-slate-500 hover:bg-slate-50 transition">
+                    <span>Mesaj içeriğini göster</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                </summary>
+                <div class="px-5 pb-5">
+                    <div class="rounded-xl bg-[#fffdf8] border border-amber-100 p-4 text-sm text-slate-600 leading-relaxed" style="font-family: Georgia, serif;">
+                        Tebrikler, 10.000 TL ödül kazandınız. Ödülünüzü almak için hemen aşağıdaki bağlantıya tıklayın ve bilgilerinizi girin.
+                    </div>
+                </div>
+            </details>
+
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2">
+                <button type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-600 hover:bg-slate-50 transition">Şikayeti reddet</button>
+                <button type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium text-rose-500 hover:bg-rose-50 transition">Mesajı sil</button>
+                <button type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">Kullanıcıyı pasif yap</button>
+            </div>
+        </div>
+
+        <!-- Şikayet 2 -->
+        <div class="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-5 flex flex-wrap items-start justify-between gap-3">
+                <div class="flex items-start gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="font-semibold text-slate-800">Hesap doğrulama gerekli</p>
+                        <p class="text-xs text-slate-400 mt-0.5">
+                            <span class="font-semibold text-slate-600">Elif Şahin</span> gönderdi ·
+                            <span class="font-semibold text-slate-600">Ayşe Yılmaz</span> şikayet etti · 10 Ara 2026, 09:05
+                        </p>
+                        <span class="inline-block mt-2 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-500">Oltalama (phishing) şüphesi</span>
+                    </div>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-500">Bekliyor</span>
+            </div>
+
+            <details class="border-t border-slate-100">
+                <summary class="px-5 py-3 flex items-center justify-between text-xs font-semibold text-slate-500 hover:bg-slate-50 transition">
+                    <span>Mesaj içeriğini göster</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                </summary>
+                <div class="px-5 pb-5">
+                    <div class="rounded-xl bg-[#fffdf8] border border-amber-100 p-4 text-sm text-slate-600 leading-relaxed" style="font-family: Georgia, serif;">
+                        Hesabınız askıya alınacak. Şifrenizi doğrulamak için bize şifrenizi bu mesaja yanıt olarak gönderin.
+                    </div>
+                </div>
+            </details>
+
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2">
+                <button type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-600 hover:bg-slate-50 transition">Şikayeti reddet</button>
+                <button type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium text-rose-500 hover:bg-rose-50 transition">Mesajı sil</button>
+                <button type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">Kullanıcıyı pasif yap</button>
+            </div>
+        </div>
+
+        <!-- Şikayet 3 (incelenmiş) -->
+        <div class="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden opacity-75">
+            <div class="p-5 flex flex-wrap items-start justify-between gap-3">
+                <div class="flex items-start gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="font-semibold text-slate-800">Re: Toplantı notları</p>
+                        <p class="text-xs text-slate-400 mt-0.5">
+                            <span class="font-semibold text-slate-600">Can Öztürk</span> gönderdi ·
+                            <span class="font-semibold text-slate-600">Zeynep Demir</span> şikayet etti · 07 Ara 2026, 18:42
+                        </p>
+                        <span class="inline-block mt-2 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-600">Hakaret / taciz</span>
+                    </div>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-600">İncelendi</span>
+            </div>
+
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 text-xs text-slate-400">
+                Karar: Mesaj silindi, kullanıcı uyarıldı · 08 Ara 2026
+            </div>
+        </div>
+
+    </div>
+
+</section>

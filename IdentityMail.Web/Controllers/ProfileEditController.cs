@@ -14,7 +14,7 @@ namespace IdentityMail.Web.Controllers
         {
             var user = await _userManager.FindByNameAsync(User.Identity.Name);
 
-            if (user.Id==id)
+            if (user.Id!=id)
             {
                 return NotFound();
             }

@@ -1,0 +1,98 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    
+}
+@model List<UserListDto>
+
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-8 space-y-6">
+    <!-- Page Header & Controls -->
+    <section class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+            <h1 class="font-headline-lg text-headline-lg text-on-surface">Kullanıcı Yönetimi</h1>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Sistemdeki kayıtlı kullanıcıları görüntüleyin, rollerini düzenleyin ve erişim durumlarını yönetin.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+            <!-- Search Input -->
+            <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]" data-icon="search">search</span>
+                <input class="pl-10 pr-4 py-2.5 w-64 bg-surface-container-lowest border border-outline-variant rounded-xl font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all" id="userSearch" placeholder="Ad, soyad veya e-posta ara..." type="text" />
+            </div>
+            <!-- Role Filter Dropdown -->
+            <div class="relative">
+                <select aria-label="Rol Filtresi" class="pl-4 pr-9 py-2.5 bg-surface-container-lowest border border-outline-variant rounded-xl font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all cursor-pointer" id="roleFilter">
+                    <option value="all">Tüm Roller</option>
+                    <option value="Admin">Admin</option>
+                    <option value="Editör">Editör</option>
+                    <option value="Kullanıcı">Kullanıcı</option>
+                </select>
+            </div>
+            <!-- + Yeni Kullanıcı Button -->
+            <button class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary-container text-on-primary rounded-xl font-label-lg text-label-lg shadow-sm hover:opacity-95 active:scale-95 transition-all duration-200" id="newUserBtn" type="button">
+                <span>Yeni Kullanıcı Ekle</span>
+            </button>
+        </div>
+    </section>
+    <!-- Data Table Card -->
+    <section class="bg-surface-container-lowest/85 glass-panel border border-outline-variant/50 rounded-xl shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-surface-container-low/80 border-b border-outline-variant/60">
+                        <th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant">Ad Soyad</th>
+                        <th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant">E-posta</th>
+                        <th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant">Rol</th>
+                        <th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant">Durum</th>
+                        <th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant">Kayıt Tarihi</th>
+                        <th class="py-3.5 px-6 font-label-md text-label-md text-on-surface-variant text-right">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant/40" id="userTableBody">
+                    <!-- Row 1 -->
+                    @foreach (var item in Model)
+                    {
+                        
+                    
+                    <tr class="user-row hover:bg-surface-container-low/50 transition-colors">
+                        <td class="py-4 px-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-label-md text-label-md">@item.FullName.Substring(0,1)</div>
+                                <span class="font-label-lg text-label-lg text-on-surface">@item.FullName</span>
+                            </div>
+                        </td>
+                        <td class="py-4 px-6 font-body-sm text-body-sm text-on-surface-variant">@item.Email</td>
+                        <td class="py-4 px-6">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">@item.Roles</span>
+                        </td>
+                        <td class="py-4 px-6">
+                            <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md">
+                                <span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed"></span>
+                                
+                            </span>
+                        </td>
+                        <td class="py-4 px-6 font-body-sm text-body-sm text-on-surface-variant">12 Ocak 2025</td>
+                        <td class="py-4 px-6">
+                            <div class="flex items-center justify-end gap-2">
+                                <button class="toggle-status-btn px-3 py-1.5 rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-md text-label-md transition-colors" type="button">Pasif Yap</button>
+                                <button class="px-3 py-1.5 rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label-md text-label-md transition-colors" type="button">Rol Ata</button>
+                                <button class="px-3 py-1.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-container-highest font-label-md text-label-md transition-colors" type="button">Düzenle</button>
+                            </div>
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <!-- Table Footer / Pagination -->
+        <div class="px-6 py-4 bg-surface-container-low/50 border-t border-outline-variant/40 flex items-center justify-between">
+            <p class="font-body-sm text-body-sm text-on-surface-variant" id="resultCount">Toplam @Model.Count() kullanıcı gösteriliyor</p>
+            <div class="flex items-center gap-2">
+                <button class="px-3 py-1.5 rounded-lg border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-colors" type="button">Önceki</button>
+                <button class="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md" type="button">1</button>
+                <button class="px-3 py-1.5 rounded-lg border border-outline-variant text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-colors" type="button">Sonraki</button>
+            </div>
+        </div>
+    </section>
+</main>

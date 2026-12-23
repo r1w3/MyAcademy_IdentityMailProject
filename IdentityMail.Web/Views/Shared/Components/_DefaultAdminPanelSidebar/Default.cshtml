@@ -1,0 +1,37 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<aside class="docked left-0 h-screen w-64 fixed top-0 z-30 bg-surface-container-lowest/75 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-lg dark:shadow-none">
+    <div class="flex flex-col justify-between h-full w-64 p-6">
+        <div class="space-y-8">
+            <!-- Admin Profile Header -->
+            <div class="flex items-center gap-3 pb-4">
+                <img alt="Yönetici avatarı" class="w-11 h-11 rounded-full object-cover ring-2 ring-outline-variant/50" data-alt="Modern bir ofis ortamında profesyonel bir Türk sistem yöneticisinin portre fotoğrafı. Sıcak doğal aydınlatma, temiz ve minimalist arka plan, yüksek kontrastlı zarif stil, kurumsal güven veren ifade." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_nL9RmzxSCR83WIuPEQZg6MmAGbYx65AMrdxmqbJ7EwmdhhSQne8B6vgpJH_Clo7rgexME9peJmz_eIhO0MyOPNEZPlOD3sIQk59NYXCrRl2t7ndW3E1jyGSgSUHvSdeWWu5dYxLcNRHqMUT8RY_vWzocyda-ftJCM9axRGZ2Rq8dUoCtL3oT5JLi8tzOfFssgg8-6VJZAMiBMBa5uAlsSllpGXJ-TtmkmdlcLTVC" />
+                <div class="min-w-0">
+                    <p class="font-label-lg text-label-lg text-on-surface truncate">Ahmet Yılmaz</p>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant truncate">Sistem Yöneticisi</p>
+                </div>
+            </div>
+            <!-- Navigation Links -->
+            <nav aria-label="Ana Menü" class="space-y-2">
+                <a class="flex items-center gap-3 py-2.5 rounded-lg text-primary dark:text-inverse-primary font-semibold border-l-2 border-primary dark:border-inverse-primary pl-3 hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="/Admin/ListUser">
+                    <span class="material-symbols-outlined text-[20px]" data-icon="group">group</span>
+                    <span class="font-label-lg text-label-lg">Kullanıcılar</span>
+                </a>
+                <a class="flex items-center gap-3 py-2.5 rounded-lg text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+                    <span class="material-symbols-outlined text-[20px]" data-icon="report_problem">report_problem</span>
+                    <span class="font-label-lg text-label-lg">Şikayetler</span>
+                </a>
+            </nav>
+        </div>
+        <!-- Footer Tab -->
+        <div>
+            <a class="flex items-center gap-3 py-2.5 pl-3 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+                <span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+                <span class="font-label-lg text-label-lg">Çıkış Yap</span>
+            </a>
+        </div>
+    </div>
+</aside>

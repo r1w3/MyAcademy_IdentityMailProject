@@ -15,14 +15,31 @@ namespace IdentityMail.Web.Controllers
         // Kategori listesini değiştirmek için sadece burayı düzenle
         private static readonly string[] CategoryList = { "İş", "Kişisel", "Fatura", "Okul", "Alışveriş" };
 
-        public async Task<IActionResult> Index(int? id, string? category)
+        public async Task<IActionResult> Index(int? id, string? category, string? status)
         {
+
             var user = await _userManager.FindByNameAsync(User.Identity.Name);
             ViewBag.fullName = user.FirstName + " " + user.LastName;
 
             var query = _context.UserMessages
                 .Include(x => x.Sender)
                 .Where(x => x.ReceiverId == user.Id && !x.IsDeleted);
+
+            if (!string.IsNullOrEmpty(category))
+            {
+                query = query.Where(x => x.Category == category);
+            }
+
+            if (status == "unread")
+            {
+                query = query.Where(x => !x.IsRead);
+            }
+            else if (status == "read")
+            {
+                query = query.Where(x => x.IsRead);
+            }
+
+            ViewBag.ActiveStatus = status;
 
             if (!string.IsNullOrEmpty(category))
             {
@@ -46,7 +63,7 @@ namespace IdentityMail.Web.Controllers
 
                 ViewBag.SelectedMail = opened;
             }
-
+           
             return View(messages);
         }
 

@@ -5,7 +5,9 @@
     var categories = ViewBag.Categories as string[] ?? new string[0];
     var activeCategory = ViewBag.ActiveCategory as string;
     var returnUrl = Context.Request.Path.Value + Context.Request.QueryString.Value;
-    var qs = string.IsNullOrEmpty(activeCategory) ? "" : "?category=" + Uri.EscapeDataString(activeCategory);
+    var activeStatus = ViewBag.ActiveStatus as string;
+    var catParam = Uri.EscapeDataString(activeCategory ?? "");
+    var qs = "?category=" + catParam + "&status=" + activeStatus;
 
     string[] palettes = {
         "from-rose-400 to-orange-300",
@@ -64,14 +66,31 @@
     <div class="lg:w-96 shrink-0 flex flex-col min-h-0">
 
         <!-- Kategori çipleri -->
+        <!-- Durum çipleri -->
+        <div class="flex gap-2 pb-2">
+            <a href="/Message/Index?category=@catParam"
+               class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition @(string.IsNullOrEmpty(activeStatus) ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50")">
+                Hepsi
+            </a>
+            <a href="/Message/Index?status=unread&category=@catParam"
+               class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition @(activeStatus == "unread" ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50")">
+                Okunmamış
+            </a>
+            <a href="/Message/Index?status=read&category=@catParam"
+               class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition @(activeStatus == "read" ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50")">
+                Okunmuş
+            </a>
+        </div>
+
+        <!-- Kategori çipleri -->
         <div class="flex gap-2 overflow-x-auto pb-2 mb-2">
-            <a href="/Message/Index"
+            <a href="/Message/Index?status=@activeStatus"
                class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition @(string.IsNullOrEmpty(activeCategory) ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50")">
                 Tümü
             </a>
             @foreach (var c in categories)
             {
-                <a href="/Message/Index?category=@Uri.EscapeDataString(c)"
+                <a href="/Message/Index?category=@Uri.EscapeDataString(c)&status=@activeStatus"
                    class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition @(activeCategory == c ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50")">
                     @c
                 </a>

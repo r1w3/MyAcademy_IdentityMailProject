@@ -15,7 +15,8 @@ namespace IdentityMail.Web.Controllers
     {
         public async Task<IActionResult> Index()
         {
-            ViewBag.Name = "Emir";
+            var user = await _userManager.FindByNameAsync(User.Identity.Name);
+            ViewBag.Name = user.FirstName;
             return View();
         }
 
@@ -46,12 +47,28 @@ namespace IdentityMail.Web.Controllers
         {
             var last24 = DateTime.Now.AddHours(-24);
 
-            ViewBag.activeUsers = await _context.Users.CountAsync(x=>!x.isActive);
-            ViewBag.unreadMessages = await _context.UserMessages.CountAsync(x => !x.IsRead);
-            ViewBag.deletedMessages = await _context.UserMessages.CountAsync(x=>!x.IsDeleted);
+            ViewBag.activeUsers = await _context.Users.CountAsync(x => x.isActive);
+            ViewBag.passiveUsers = await _context.Users.CountAsync(x => !x.isActive);
+            ViewBag.readMessages = await _context.UserMessages.CountAsync(x => x.IsRead && !x.IsDeleted);
+            ViewBag.unreadMessages = await _context.UserMessages.CountAsync(x => !x.IsRead && !x.IsDeleted);
+            ViewBag.deletedMessages = await _context.UserMessages.CountAsync(x => x.IsDeleted);
             ViewBag.last24hours = await _context.UserMessages.CountAsync(x => x.SendDate >= last24);
             ViewBag.userCount = await _context.Users.CountAsync();
             ViewBag.userMessageCount = await _context.UserMessages.CountAsync();
+
+            // Son 7 günün mesaj sayıları
+            var days = new List<string>();
+            var dayCounts = new List<int>();
+            for (int i = 6; i >= 0; i--)
+            {
+                var day = DateTime.Today.AddDays(-i);
+                days.Add(day.ToString("dd MMM"));
+                dayCounts.Add(await _context.UserMessages
+                    .CountAsync(x => x.SendDate >= day && x.SendDate < day.AddDays(1)));
+            }
+            ViewBag.days = days;
+            ViewBag.dayCounts = dayCounts;
+
             return View();
         }
 

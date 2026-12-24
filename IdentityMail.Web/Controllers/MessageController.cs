@@ -242,6 +242,12 @@ namespace IdentityMail.Web.Controllers
             return View(message);
         }
 
+        [HttpGet]
+        public IActionResult Feedback()
+        {
+            return View();
+        }
+
         public async Task<IActionResult> Feedback(FeedbackDto feedback)
         {
             var user = await _userManager.FindByNameAsync(User.Identity.Name);

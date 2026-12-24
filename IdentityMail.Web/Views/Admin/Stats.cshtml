@@ -120,5 +120,49 @@
                 </div>
             </div>
         </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                <h3 class="font-semibold text-slate-800 mb-4">Mesaj Durumu</h3>
+                <div style="height:300px"><canvas id="messageChart"></canvas></div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                <h3 class="font-semibold text-slate-800 mb-4">Son 7 Gün Mesaj Sayısı</h3>
+                <div style="height:300px"><canvas id="dayChart"></canvas></div>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                <h3 class="font-semibold text-slate-800 mb-4">Kullanıcı Durumu</h3>
+                <div style="height:300px"><canvas id="userChart"></canvas></div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+                    new Chart(document.getElementById('messageChart'), {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['Okunmuş', 'Okunmamış', 'Silinmiş'],
+                            datasets: [{ data: [@ViewBag.readMessages, @ViewBag.unreadMessages, @ViewBag.deletedMessages] }]
+                        },
+                        options: { maintainAspectRatio: false }
+                    });
+
+                    new Chart(document.getElementById('dayChart'), {
+                        type: 'bar',
+                        data: {
+                            labels: @Html.Raw(Json.Serialize(ViewBag.days)),
+                            datasets: [{ label: 'Mesaj', data: @Html.Raw(Json.Serialize(ViewBag.dayCounts)) }]
+                        },
+                        options: { maintainAspectRatio: false }
+                    });
+
+                    new Chart(document.getElementById('userChart'), {
+                        type: 'pie',
+                        data: {
+                            labels: ['Aktif', 'Pasif'],
+                            datasets: [{ data: [@ViewBag.activeUsers, @ViewBag.passiveUsers] }]
+                        },
+                        options: { maintainAspectRatio: false }
+                    });
+        </script>
     </section>
 </main>

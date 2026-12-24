@@ -1,0 +1,124 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@model UserMessage
+
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-8 space-y-8">
+    <!-- 1. Page Header -->
+    <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-1">
+            <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Dashboard</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant">Sistem genelindeki kullanıcı ve mesaj istatistiklerini takip edin.</p>
+        </div>
+        <a href="/Admin/Stats" class="inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2 rounded-full bg-surface-container-lowest/90 border border-outline-variant/60 shadow-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest active:scale-95 transition-all duration-200" id="refresh-pill" onclick="refreshDashboard()" type="button">
+            <span class="material-symbols-outlined text-[18px]" id="refresh-icon">refresh</span>
+            <span class="font-label-md text-label-md" id="refresh-text">Son Güncelleme: @DateTime.Now</span>
+        </a>
+    </section>
+    <!-- 2. Top KPI Summary Cards (4-column grid) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+        <!-- KPI 1 -->
+        <div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-3">
+                <span class="font-label-lg text-label-lg text-on-surface-variant">Toplam / Aktif Kullanıcı</span>
+                <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container shrink-0">
+                    <span class="material-symbols-outlined text-[20px]">group</span>
+                </div>
+            </div>
+            <div class="space-y-1">
+                <p class="font-headline-md text-headline-md text-primary-container">@ViewBag.userCount / @ViewBag.activeUsers</p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Aktiflik oranı %79</p>
+            </div>
+        </div>
+        <!-- KPI 2 -->
+        <div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-3">
+                <span class="font-label-lg text-label-lg text-on-surface-variant">Toplam / Bugün Gönderilen Mesaj</span>
+                <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container shrink-0">
+                    <span class="material-symbols-outlined text-[20px]">mail</span>
+                </div>
+            </div>
+            <div class="space-y-1">
+                <p class="font-headline-md text-headline-md text-primary-container">@ViewBag.userMessageCount / @ViewBag.last24hours</p>
+                <p class="font-body-sm text-body-sm text-secondary font-medium">Bugün +12% artış</p>
+            </div>
+        </div>
+        <!-- KPI 3 -->
+        <div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-3">
+                <span class="font-label-lg text-label-lg text-on-surface-variant">Okunmamış Mesajlar</span>
+                <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container shrink-0">
+                    <span class="material-symbols-outlined text-[20px]">mark_email_unread</span>
+                </div>
+            </div>
+            <div class="space-y-1">
+                <p class="font-headline-md text-headline-md text-primary-container">@ViewBag.unreadMessages</p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Yanıt bekleyen</p>
+            </div>
+        </div>
+        <!-- KPI 4 -->
+        <div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-3">
+                <span class="font-label-lg text-label-lg text-on-surface-variant">Çöp Kutusundaki Mesajlar</span>
+                <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container shrink-0">
+                    <span class="material-symbols-outlined text-[20px]">delete</span>
+                </div>
+            </div>
+            <div class="space-y-1">
+                <p class="font-headline-md text-headline-md text-primary-container">@ViewBag.deletedMessages</p>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Toplam</p>
+            </div>
+        </div>
+    </section>
+    <!-- 3. Bottom 2-Column Grid for Detailed Insights -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Left Card: En Fazla Mesaj Gönderen Kullanıcılar -->
+        <div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 shadow-sm flex flex-col gap-6">
+            <div class="flex items-center justify-between">
+                <h2 class="font-headline-sm text-headline-sm text-on-surface">En Fazla Mesaj Gönderen Kullanıcılar</h2>
+                <span class="font-label-md text-label-md text-on-surface-variant bg-surface-container-low px-2.5 py-1 rounded-full">İlk 5</span>
+            </div>
+            <div class="flex flex-col divide-y divide-outline-variant/30">
+                <!-- User 1 -->
+                <div class="py-3.5 first:pt-0 last:pb-0 flex flex-col gap-2">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-md text-label-md shrink-0">EK</div>
+                            <div class="min-w-0">
+                                <p class="font-label-lg text-label-lg text-on-surface truncate">Elif Kaya</p>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant truncate">elif.kaya@mekan.com</p>
+                            </div>
+                        </div>
+                        <span class="font-label-md text-label-md text-primary-container bg-surface-container-low px-3 py-1 rounded-full shrink-0">1.420 mesaj</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+                        <div class="h-full bg-primary-container rounded-full" style="width: 100%;"></div>
+                    </div>
+                </div>
+               
+            </div>
+        </div>
+        <!-- Right Card: En Çok Kullanılan Kategoriler -->
+        <div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 shadow-sm flex flex-col gap-6">
+            <div class="flex items-center justify-between">
+                <h2 class="font-headline-sm text-headline-sm text-on-surface">En Çok Kullanılan Kategoriler</h2>
+                <span class="font-label-md text-label-md text-on-surface-variant bg-surface-container-low px-2.5 py-1 rounded-full">Toplam 4.832</span>
+            </div>
+            <div class="flex flex-col gap-5">
+                <!-- Category 1 -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-label-lg text-label-lg text-on-surface">Teknik Destek</span>
+                        <span class="font-label-md text-label-md text-on-surface-variant">%38 (1.836)</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-surface-container-low rounded-full overflow-hidden">
+                        <div class="h-full bg-primary-container rounded-full" style="width: 38%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>

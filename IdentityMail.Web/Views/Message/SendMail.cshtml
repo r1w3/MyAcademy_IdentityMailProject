@@ -3,30 +3,183 @@
 @{
     ViewData["Title"] = "SendMail";
 }
-
-<h1>Yeni Mail Gönder</h1>
-
-<div class="modal fade" id="sendMailModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Yeni Mail Gönder</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <form method="post" asp-controller="Message" asp-action="SendMail">
-                <div class="modal-body">
-                    <label>Alıcı Mail</label>
-                    <input type="text" name="ReceiverMail" class="form-control" required />
-                    <br />
-                    <label>Konu</label>
-                    <input type="text" name="Subject" class="form-control" required />
-                    <br />
-                    <label>Mail İçeriği</label>
-                    <textarea name="Body" class="form-control" required rows="6"></textarea>
+<head>
+<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yeni Mail Gönder - Mailium</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#c6c6cd",
+            "tertiary-fixed-dim": "#dec29a",
+            "on-primary": "#ffffff",
+            "error": "#ba1a1a",
+            "surface-container-low": "#f2f4f6",
+            "on-secondary-fixed": "#321300",
+            "surface-bright": "#f7f9fb",
+            "surface-tint": "#565e74",
+            "error-container": "#ffdad6",
+            "surface-container": "#eceef0",
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#bec6e0",
+            "on-background": "#191c1e",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#574425",
+            "inverse-primary": "#bec6e0",
+            "tertiary-fixed": "#fcdeb5",
+            "on-surface": "#191c1e",
+            "on-tertiary-fixed": "#271901",
+            "surface-container-highest": "#e0e3e5",
+            "on-primary-container": "#7c839b",
+            "inverse-on-surface": "#eff1f3",
+            "outline": "#76777d",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#98805d",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed-variant": "#3f465c",
+            "surface": "#f7f9fb",
+            "secondary": "#8b4f27",
+            "on-primary-fixed": "#131b2e",
+            "tertiary-container": "#271901",
+            "on-tertiary": "#ffffff",
+            "on-secondary-container": "#784019",
+            "on-surface-variant": "#45464d",
+            "surface-dim": "#d8dadc",
+            "primary-container": "#131b2e",
+            "on-secondary-fixed-variant": "#6e3812",
+            "primary-fixed": "#dae2fd",
+            "surface-variant": "#e0e3e5",
+            "inverse-surface": "#2d3133",
+            "primary": "#000000",
+            "secondary-fixed": "#ffdbc8",
+            "surface-container-high": "#e6e8ea",
+            "secondary-fixed-dim": "#ffb68b",
+            "tertiary": "#000000",
+            "background": "#f7f9fb",
+            "secondary-container": "#feaf7f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "margin": "2rem"
+          },
+          "fontFamily": {
+            "headline-xl": ["Manrope", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "headline-xl-mobile": ["Manrope", "sans-serif"],
+            "headline-sm": ["Manrope", "sans-serif"],
+            "label-sm": ["Inter", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "label-lg": ["Inter", "sans-serif"],
+            "headline-md": ["Manrope", "sans-serif"],
+            "label-md": ["Inter", "sans-serif"],
+            "headline-lg": ["Manrope", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"]
+          },
+          "fontSize": {
+            "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-xl-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "500" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<div class="modal fade show fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary-container/40 backdrop-blur-[2px]" id="sendMailModal" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog w-full max-w-2xl">
+        <div class="modal-content bg-surface-container-lowest rounded-xl border border-outline-variant shadow-2xl overflow-hidden flex flex-col">
+            <!-- Modal Başlığı -->
+            <div class="modal-header px-6 py-5 border-b border-outline-variant/60 flex items-center justify-between gap-4 bg-surface-container-lowest">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-surface-container-low text-on-surface flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_square</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <h5 class="modal-title font-headline-sm text-headline-sm text-on-surface">Yeni Mail Gönder</h5>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant">Alıcı bilgilerini ve mesajınızı girerek hemen gönderin.</p>
+                    </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Vazgeç</button>
-                    <button type="submit" class="btn btn-dark">Gönder</button>
+                <button type="button" data-bs-dismiss="modal" aria-label="Kapat" class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+                </button>
+            </div>
+
+            <!-- Form -->
+            <form method="post" asp-controller="Message" asp-action="SendMail" class="flex flex-col">
+                <div class="modal-body p-6 flex flex-col gap-5">
+                    <!-- Alıcı Mail -->
+                    <label class="flex flex-col gap-2 w-full">
+                        <span class="font-label-lg text-label-lg text-on-surface">Alıcı Mail</span>
+                        <div class="relative flex items-center">
+                            <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none" aria-hidden="true">alternate_email</span>
+                            <input type="text" name="ReceiverMail" placeholder="ornek@mailium.com" required class="w-full rounded-xl bg-surface-container-lowest border border-outline-variant pl-11 pr-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors">
+                        </div>
+                    </label>
+
+                    <!-- Konu -->
+                    <label class="flex flex-col gap-2 w-full">
+                        <span class="font-label-lg text-label-lg text-on-surface">Konu</span>
+                        <input type="text" name="Subject" placeholder="Mesajınızın konusunu yazın" required class="w-full rounded-xl bg-surface-container-lowest border border-outline-variant px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors">
+                    </label>
+
+                    <!-- Mail İçeriği -->
+                    <label class="flex flex-col gap-2 w-full">
+                        <span class="font-label-lg text-label-lg text-on-surface">Mail İçeriği</span>
+                        <textarea name="Body" rows="6" placeholder="Mesajınızı buraya yazın..." required class="w-full rounded-xl bg-surface-container-lowest border border-outline-variant px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors resize-y"></textarea>
+                    </label>
+                </div>
+
+                <!-- Modal Alt Alanı -->
+                <div class="modal-footer px-6 py-4 bg-surface-container-low/60 border-t border-outline-variant/60 flex items-center justify-end gap-3">
+                    <button type="button" data-bs-dismiss="modal" class="rounded-xl border border-outline-variant bg-surface-container-lowest px-5 py-2.5 font-label-lg text-label-lg text-on-surface hover:bg-surface-container-low transition-colors">
+                        Vazgeç
+                    </button>
+                    <button type="submit" class="rounded-xl bg-primary px-6 py-2.5 font-label-lg text-label-lg text-on-primary hover:bg-primary-container transition-colors inline-flex items-center gap-2 shadow-sm">
+                        <span>Gönder</span>
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                    </button>
                 </div>
             </form>
         </div>

@@ -1,4 +1,5 @@
 ﻿using IdentityMail.Web.Context;
+using IdentityMail.Web.DTOs.FeedbackDtos;
 using IdentityMail.Web.DTOs.UserMessageDtos;
 using IdentityMail.Web.Entities;
 using Microsoft.AspNetCore.Authorization;
@@ -239,6 +240,23 @@ namespace IdentityMail.Web.Controllers
             await _context.SaveChangesAsync();
 
             return View(message);
+        }
+
+        public async Task<IActionResult> Feedback(FeedbackDto feedback)
+        {
+            var user = await _userManager.FindByNameAsync(User.Identity.Name);
+
+            var newFeedback = new Feedback
+            {
+                Subject = feedback.Subject,
+                Description = feedback.Description,
+                Category = feedback.Category,
+                NotificationLevel = feedback.NotificationLevel,
+                UserId = feedback.UserId,
+            };
+            var feedbacks = _context.Feedbacks.Add(newFeedback);
+            await _context.SaveChangesAsync();
+            return RedirectToAction("Feedback");
         }
     }
 }

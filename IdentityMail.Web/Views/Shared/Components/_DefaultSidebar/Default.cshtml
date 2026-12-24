@@ -5,7 +5,7 @@
 }
 
 <!-- SOL SIDEBAR COMPONENT -->
-<aside class="w-full lg:w-64 bg-white border-r border-slate-200/80 p-5 flex flex-col justify-between shrink-0">
+<aside class="w-full lg:w-72 bg-white border-r border-slate-200/80 p-5 flex flex-col justify-between shrink-0">
     <div class="space-y-6">
 
         <!-- Logo / Profil Karşılama -->
@@ -70,6 +70,12 @@
                 </svg>
                 Çöp Kutusu
             </a>
+
+            <a href="/Message/Feedback" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-slate-900 text-sm font-medium transition">
+                <span class="material-symbols-outlined text-[20px]" data-icon="notification_important">notification_important</span>
+                <span class="font-label-lg text-label-lg">Bildir</span>
+            </a>
+
         </nav>
     </div>
 
@@ -78,7 +84,7 @@
 
         @if (User.IsInRole("Admin"))
         {
-            <a href="/Admin/Index" class="flex items-center gap-3 px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-sm font-semibold transition">
+            <a href="/Admin/Stats" class="flex items-center gap-3 px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 text-sm font-semibold transition">
                 
                 Admin Paneli
             </a>

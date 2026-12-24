@@ -1,0 +1,150 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Bildir";
+}
+<div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+    <main role="main" class="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
+        <div class="w-full max-w-6xl mx-auto flex flex-col gap-6">
+            <!-- Sayfa Başlığı -->
+            <header class="flex flex-col gap-1">
+                <h1 class="font-headline-lg text-headline-lg text-on-surface">Şikayet Bildir</h1>
+                <p class="font-body-md text-body-md text-on-surface-variant">Karşılaştığınız sorunları veya taleplerinizi detaylı bir şekilde bize iletin.</p>
+            </header>
+
+            <!-- İki Sütunlu Dengeli Düzen -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+                <!-- Sol / Ana Sütun: Şikayet Formu Kartı -->
+                <section class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-6 sm:p-8 border border-outline-variant shadow-sm">
+                    <form method="post" asp-action="Feedback" class="flex flex-col gap-6">
+                        <!-- Konu Başlığı -->
+                        <label class="flex flex-col gap-2 w-full">
+                            <span class="font-label-lg text-label-lg text-on-surface">Konu Başlığı</span>
+                            <input type="text" name="subject" placeholder="Örn: Fatura görüntüleme ekranında hata alıyorum" required class="w-full rounded-xl bg-surface-container-lowest border border-outline-variant px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors">
+                        </label>
+
+                        <!-- Kategori & Öncelik Seviyesi -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Kategori -->
+                            <label class="flex flex-col gap-2 w-full">
+                                <span class="font-label-lg text-label-lg text-on-surface">Kategori</span>
+                                <div class="relative flex items-center">
+                                    <select name="category" class="w-full appearance-none rounded-xl bg-surface-container-lowest border border-outline-variant px-4 py-3 pr-10 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors">
+                                        <option value="teknik-destek">Teknik Destek</option>
+                                        <option value="odeme-fatura">Ödeme &amp; Fatura</option>
+                                        <option value="hesap-islemleri">Hesap İşlemleri</option>
+                                        <option value="oneri-geri-bildirim">Öneri &amp; Geri Bildirim</option>
+                                        <option value="diger">Diğer</option>
+                                    </select>
+                                    <span class="material-symbols-outlined absolute right-3 text-on-surface-variant pointer-events-none" aria-hidden="true">expand_more</span>
+                                </div>
+                            </label>
+
+                            <!-- Öncelik Seviyesi (Saf CSS Radyo Butonları) -->
+                            <div class="flex flex-col gap-2 w-full">
+                                <span class="font-label-lg text-label-lg text-on-surface">Öncelik Seviyesi</span>
+                                <div aria-label="Öncelik Seviyesi" role="group" class="grid grid-cols-3 gap-2">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="priority" value="dusuk" class="sr-only peer">
+                                        <span class="flex items-center justify-center w-full py-3 px-3 rounded-xl font-label-lg text-label-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low peer-checked:border-primary peer-checked:bg-primary peer-checked:text-on-primary peer-checked:shadow-sm transition-colors">Düşük</span>
+                                    </label>
+
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="priority" value="orta" checked class="sr-only peer">
+                                        <span class="flex items-center justify-center w-full py-3 px-3 rounded-xl font-label-lg text-label-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low peer-checked:border-primary peer-checked:bg-primary peer-checked:text-on-primary peer-checked:shadow-sm transition-colors">Orta</span>
+                                    </label>
+
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="priority" value="yuksek" class="sr-only peer">
+                                        <span class="flex items-center justify-center w-full py-3 px-3 rounded-xl font-label-lg text-label-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low peer-checked:border-primary peer-checked:bg-primary peer-checked:text-on-primary peer-checked:shadow-sm transition-colors">Yüksek</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Detaylı Açıklama -->
+                        <label class="flex flex-col gap-2 w-full">
+                            <span class="font-label-lg text-label-lg text-on-surface">Detaylı Açıklama</span>
+                            <textarea name="description" rows="5" placeholder="Yaşadığınız sorunu, adımları ve beklentinizi mümkün olduğunca açık bir şekilde yazın..." required class="w-full rounded-xl bg-surface-container-lowest border border-outline-variant px-4 py-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors resize-y"></textarea>
+                        </label>
+
+                        <!-- Dosya veya Ekran Görüntüsü Ekle -->
+                        <div class="flex flex-col gap-2 w-full">
+                            <span class="font-label-lg text-label-lg text-on-surface">Dosya veya Ekran Görüntüsü Ekle</span>
+                            <label class="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-outline bg-surface-container-low hover:bg-surface-container px-6 py-8 cursor-pointer transition-colors text-center">
+                                <div class="w-11 h-11 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center shadow-sm text-on-surface">
+                                    <span class="material-symbols-outlined" aria-hidden="true">cloud_upload</span>
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <span class="font-label-lg text-label-lg text-on-surface">Dosyaları buraya sürükleyin veya seçin</span>
+                                    <span class="font-body-sm text-body-sm text-on-surface-variant">PNG, JPG, PDF (Maks. 10 MB)</span>
+                                </div>
+                                <input accept=".png,.jpg,.jpeg,.pdf" class="sr-only" name="attachment" type="file">
+                            </label>
+                        </div>
+
+                        <!-- Aksiyon Butonları -->
+                        <div class="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-outline-variant/60">
+                            <button type="reset" class="px-6 py-3 rounded-xl font-label-lg text-label-lg bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low active:scale-95 transition-transform">Temizle</button>
+                            <button type="submit" class="px-6 py-3 rounded-xl font-label-lg text-label-lg bg-primary text-on-primary shadow-md hover:bg-primary-container active:scale-95 transition-transform flex items-center gap-2">
+                                <span>Şikayeti Gönder</span>
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Sağ Sütun: Bildirim Süreci Bilgi Kartı -->
+                <aside class="lg:col-span-4 flex flex-col gap-6">
+                    <div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm flex flex-col gap-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed shrink-0">
+                                <span class="material-symbols-outlined" aria-hidden="true">info</span>
+                            </div>
+                            <div>
+                                <h2 class="font-headline-sm text-headline-sm text-on-surface">Bildirim Süreci</h2>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">Talebiniz nasıl işlenir?</p>
+                            </div>
+                        </div>
+
+                        <!-- Ortalama Yanıt Süresi -->
+                        <div class="rounded-xl bg-surface-container-low p-4 flex items-center gap-3 border border-outline-variant/50">
+                            <span class="material-symbols-outlined text-secondary shrink-0" aria-hidden="true">schedule</span>
+                            <div class="flex flex-col">
+                                <span class="font-label-md text-label-md text-on-surface-variant">Ortalama Yanıt Süresi</span>
+                                <span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">2 Saat</span>
+                            </div>
+                        </div>
+
+                        <!-- İnceleme Adımları -->
+                        <div class="flex flex-col gap-4">
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md text-label-md tabular-nums shrink-0 mt-0.5">1</div>
+                                <div class="flex flex-col">
+                                    <span class="font-label-lg text-label-lg text-on-surface">Kayıt ve Sınıflandırma</span>
+                                    <span class="font-body-sm text-body-sm text-on-surface-variant">Bildiriminiz anında kayıt altına alınır ve ilgili kategoriye yönlendirilir.</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center font-label-md text-label-md tabular-nums shrink-0 mt-0.5">2</div>
+                                <div class="flex flex-col">
+                                    <span class="font-label-lg text-label-lg text-on-surface">Uzman İncelemesi</span>
+                                    <span class="font-body-sm text-body-sm text-on-surface-variant">Öncelik seviyenize göre destek ekibimiz teknik incelemeyi başlatır.</span>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-6 h-6 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center font-label-md text-label-md tabular-nums shrink-0 mt-0.5">3</div>
+                                <div class="flex flex-col">
+                                    <span class="font-label-lg text-label-lg text-on-surface">Çözüm ve Geri Bildirim</span>
+                                    <span class="font-body-sm text-body-sm text-on-surface-variant">Sonuç e-posta ve yönetim paneli bildirimleri üzerinden sizinle paylaşılır.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+</div>

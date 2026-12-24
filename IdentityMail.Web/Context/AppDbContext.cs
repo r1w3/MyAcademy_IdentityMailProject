@@ -24,5 +24,6 @@ namespace IdentityMail.Web.Context
         }
 
         public DbSet<UserMessage> UserMessages { get; set; }
+        public DbSet<Feedback> Feedbacks { get; set; }
     }
 }

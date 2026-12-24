@@ -5,14 +5,8 @@
     ViewData["Title"] = "Yönetim Paneli";
 }
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Mailium</title>
-    <!-- Tailwind CSS CDN (Sidebar ve Modern Bileşenler İçin) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/IdentityMail.Web.styles.css" asp-append-version="true" />
+    
+ 
 </head>
 
 
@@ -20,6 +14,10 @@
 
 <html lang="tr">
 <head>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Mailium</title>
+    <!-- Tailwind CSS CDN (Sidebar ve Modern Bileşenler İçin) -->
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Kullanıcı Yönetimi - Yönetim Paneli</title>
@@ -28,6 +26,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/IdentityMail.Web.styles.css" asp-append-version="true" />
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script id="tailwind-config">
             tailwind.config = {
@@ -237,21 +239,24 @@
 
 <body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex">
 
-    <!--Header-->
 
-    <header class="sticky top-0 z-20 w-full bg-surface-container-lowest/75 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-sm dark:shadow-none">
-        @await Component.InvokeAsync("_DefaultAdminHeader")
-    </header>
+   
 
  
     <!-- SideNavBar -->
     @await Component.InvokeAsync("_DefaultAdminPanelSidebar")
     <!-- Main Wrapper -->
+    <div class="flex-1 min-w-0 ml-64">
+        <header class="sticky top-0 z-20 w-full bg-surface-container-lowest/75 dark:bg-inverse-surface/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+            @await Component.InvokeAsync("_DefaultAdminHeader")
+        </header>
 
-    <div class="container">
-        @RenderBody()
+        <div class="p-8">
+            @RenderBody()
+        </div>
     </div>
-
+  
+        
     <script>
             const searchInput = document.getElementById('userSearch');
             const roleFilter = document.getElementById('roleFilter');

@@ -1,0 +1,364 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+    
+        <!-- Main Content Wrapper -->
+        <div class="flex-1 flex flex-col min-h-screen">
+            
+      
+            <!-- Main Workspace -->
+            <main class="flex-1 w-full max-w-7xl mx-auto px-6 py-8 space-y-6">
+                <!-- Page Title & Subtitle -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <h1 class="font-headline-lg text-headline-lg text-on-surface">Şikayetler</h1>
+                        <p class="font-body-md text-body-md text-on-surface-variant mt-1">Kullanıcılardan gelen bildirimleri inceleyin, önceliklendirin ve çözüme kavuşturun.</p>
+                    </div>
+                    <div class="flex items-center gap-2 text-on-surface-variant bg-surface-container-lowest/80 px-3.5 py-2 rounded-xl border border-outline-variant/50 shadow-sm">
+                        <span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                        <span class="font-label-md text-label-md">Son Güncelleme: Bugün, 14:30</span>
+                    </div>
+                </div>
+                <!-- Summary Stat Cards -->
+                <section aria-label="Şikayet İstatistikleri" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="bg-surface-container-lowest/85 backdrop-blur-md rounded-xl p-5 border border-outline-variant/40 shadow-sm flex items-start justify-between">
+                        <div>
+                            <p class="font-label-md text-label-md text-on-surface-variant">Toplam Şikayet</p>
+                            <p class="font-headline-lg text-headline-lg text-on-surface mt-2" id="stat-total">128</p>
+                            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Son 30 gün</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface">
+                            <span class="material-symbols-outlined text-[22px]">inbox</span>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-lowest/85 backdrop-blur-md rounded-xl p-5 border border-outline-variant/40 shadow-sm flex items-start justify-between">
+                        <div>
+                            <p class="font-label-md text-label-md text-on-surface-variant">Bekleyen</p>
+                            <p class="font-headline-lg text-headline-lg text-on-error-container mt-2" id="stat-pending">18</p>
+                            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Acil yanıt bekliyor</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-lg bg-error-container/60 flex items-center justify-center text-on-error-container">
+                            <span class="material-symbols-outlined text-[22px]">schedule</span>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-lowest/85 backdrop-blur-md rounded-xl p-5 border border-outline-variant/40 shadow-sm flex items-start justify-between">
+                        <div>
+                            <p class="font-label-md text-label-md text-on-surface-variant">İncelenen</p>
+                            <p class="font-headline-lg text-headline-lg text-on-secondary-fixed-variant mt-2" id="stat-reviewing">24</p>
+                            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Ekip tarafından atanmış</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-lg bg-secondary-fixed/70 flex items-center justify-center text-on-secondary-fixed-variant">
+                            <span class="material-symbols-outlined text-[22px]">manage_search</span>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-lowest/85 backdrop-blur-md rounded-xl p-5 border border-outline-variant/40 shadow-sm flex items-start justify-between">
+                        <div>
+                            <p class="font-label-md text-label-md text-on-surface-variant">Çözülen</p>
+                            <p class="font-headline-lg text-headline-lg text-on-primary-fixed-variant mt-2" id="stat-resolved">86</p>
+                            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">%67.2 çözüm oranı</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-lg bg-primary-fixed/80 flex items-center justify-center text-on-primary-fixed-variant">
+                            <span class="material-symbols-outlined text-[22px]">check_circle</span>
+                        </div>
+                    </div>
+                </section>
+                <!-- Search Bar & Status Filter Tabs -->
+                <section class="bg-surface-container-lowest/85 backdrop-blur-md rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden">
+                    <div class="p-5 border-b border-outline-variant/40 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <!-- Status Filter Tabs -->
+                        <div aria-label="Durum Filtreleri" class="flex flex-wrap items-center gap-2" role="tablist">
+                            <button class="filter-tab px-4 py-2 rounded-lg font-label-lg text-label-lg bg-primary-container text-on-primary transition-all duration-150" data-filter="Tümü" type="button">Tümü</button>
+                            <button class="filter-tab px-4 py-2 rounded-lg font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-filter="Beklemede" type="button">Beklemede</button>
+                            <button class="filter-tab px-4 py-2 rounded-lg font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-filter="İnceleniyor" type="button">İnceleniyor</button>
+                            <button class="filter-tab px-4 py-2 rounded-lg font-label-lg text-label-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-150" data-filter="Çözüldü" type="button">Çözüldü</button>
+                        </div>
+                        <!-- Search Input -->
+                        <div class="relative w-full lg:w-80">
+                            <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+                            <input class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface-container-low/70 border border-outline-variant/60 font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all" id="search-input" placeholder="İsim, e-posta veya konu ara..." type="text" />
+                        </div>
+                    </div>
+                    <!-- Complaints Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-surface-container-low/60 border-b border-outline-variant/40">
+                                    <th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant">Şikayet Eden</th>
+                                    <th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant">Konu &amp; Kısa Açıklama</th>
+                                    <th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant whitespace-nowrap">Tarih</th>
+                                    <th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant">Öncelik / Durum</th>
+                                    <th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant text-right">İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline-variant/30" id="complaints-tbody">
+                                <!-- Rows populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Empty State -->
+                    <div class="hidden py-14 px-6 text-center" id="empty-state">
+                        <span class="material-symbols-outlined text-[40px] text-on-surface-variant/60">search_off</span>
+                        <p class="font-headline-sm text-headline-sm text-on-surface mt-2">Sonuç bulunamadı</p>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Arama kriterlerinize veya seçili duruma uygun şikayet kaydı yok.</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <!-- Detail Modal -->
+    <div class="fixed inset-0 z-50 hidden items-center justify-center bg-on-background/40 backdrop-blur-sm p-4" id="detail-modal">
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 shadow-xl max-w-lg w-full p-6 space-y-5">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm" id="modal-status-badge"></span>
+                    <h2 class="font-headline-sm text-headline-sm text-on-surface mt-2" id="modal-subject"></h2>
+                </div>
+                <button class="p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface" id="close-modal-btn" type="button">
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+            </div>
+            <div class="bg-surface-container-low/70 rounded-lg p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="font-label-lg text-label-lg text-on-surface" id="modal-user"></span>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant" id="modal-date"></span>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant" id="modal-email"></p>
+            </div>
+            <div>
+                <p class="font-label-md text-label-md text-on-surface-variant mb-1.5">Şikayet Detayı</p>
+                <p class="font-body-md text-body-md text-on-surface leading-relaxed" id="modal-description"></p>
+            </div>
+            <div class="flex items-center justify-end gap-3 pt-2 border-t border-outline-variant/40">
+                <button class="px-4 py-2 rounded-lg font-label-lg text-label-lg bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors" id="modal-close-footer" type="button">Kapat</button>
+                <button class="px-4 py-2 rounded-lg font-label-lg text-label-lg bg-primary-container text-on-primary hover:opacity-90 transition-opacity" id="modal-resolve-btn" type="button">Çözüldü İşaretle</button>
+            </div>
+        </div>
+    </div>
+    <script>
+            const complaints = [
+                {
+                    id: 1,
+                    name: "Elif Demir",
+                    email: "elif.demir@example.com",
+                    subject: "Ödeme İşlemi Onaylanmıyor",
+                    description: "Kredi kartı ile abonelik yenileme sırasında 3D Secure doğrulaması sonrası sistem hata veriyor ve tutar çekilmesine rağmen paket aktif olmuyor.",
+                    date: "14 Mayıs 2025",
+                    priority: "Yüksek",
+                    status: "Beklemede"
+                },
+                {
+                    id: 2,
+                    name: "Murat Kaya",
+                    email: "murat.kaya@example.com",
+                    subject: "Hesap Doğrulama E-postası Gelmiyor",
+                    description: "Yeni oluşturduğum kurumsal hesap için doğrulama bağlantısı 2 saattir gelen kutusuna veya spam klasörüne düşmedi.",
+                    date: "14 Mayıs 2025",
+                    priority: "Orta",
+                    status: "İnceleniyor"
+                },
+                {
+                    id: 3,
+                    name: "Zeynep Aydın",
+                    email: "zeynep.aydin@example.com",
+                    subject: "Fatura Bilgileri Güncellenemiyor",
+                    description: "Ayarlar sayfasından vergi numarası ve şirket unvanı değişikliği yaptığımda kaydet butonu pasif kalıyor.",
+                    date: "13 Mayıs 2025",
+                    priority: "Düşük",
+                    status: "Çözüldü"
+                },
+                {
+                    id: 4,
+                    name: "Caner Öztürk",
+                    email: "caner.ozturk@example.com",
+                    subject: "Mobil Uygulamada Oturum Kapanıyor",
+                    description: "iOS uygulamasında raporlar sekmesine her geçişimde oturum otomatik olarak sonlanıyor ve tekrar giriş yapmam gerekiyor.",
+                    date: "12 Mayıs 2025",
+                    priority: "Yüksek",
+                    status: "Beklemede"
+                },
+                {
+                    id: 5,
+                    name: "Selin Şahin",
+                    email: "selin.sahin@example.com",
+                    subject: "PDF Rapor Dışa Aktarma Hatası",
+                    description: "Aylık performans özetini PDF olarak indirmek istediğimde Türkçe karakterler bozuk görünüyor.",
+                    date: "11 Mayıs 2025",
+                    priority: "Orta",
+                    status: "İnceleniyor"
+                }
+            ];
+
+            let activeFilter = "Tümü";
+            let searchQuery = "";
+            let selectedComplaintId = null;
+
+            const tbody = document.getElementById("complaints-tbody");
+            const emptyState = document.getElementById("empty-state");
+            const searchInput = document.getElementById("search-input");
+            const filterTabs = document.querySelectorAll(".filter-tab");
+
+            const modal = document.getElementById("detail-modal");
+            const closeModalBtn = document.getElementById("close-modal-btn");
+            const modalCloseFooter = document.getElementById("modal-close-footer");
+            const modalResolveBtn = document.getElementById("modal-resolve-btn");
+
+            function getStatusBadgeClasses(status) {
+                if (status === "Beklemede") {
+                    return "bg-error-container text-on-error-container";
+                }
+                if (status === "İnceleniyor") {
+                    return "bg-secondary-fixed text-on-secondary-fixed-variant";
+                }
+                return "bg-primary-fixed text-on-primary-fixed-variant";
+            }
+
+            function renderTable() {
+                const filtered = complaints.filter(item => {
+                    const matchesFilter = activeFilter === "Tümü" || item.status === activeFilter;
+                    const q = searchQuery.trim().toLowerCase();
+                    const matchesSearch =
+                        !q ||
+                        item.name.toLowerCase().includes(q) ||
+                        item.email.toLowerCase().includes(q) ||
+                        item.subject.toLowerCase().includes(q) ||
+                        item.description.toLowerCase().includes(q);
+                    return matchesFilter && matchesSearch;
+                });
+
+                tbody.innerHTML = "";
+
+                if (filtered.length === 0) {
+                    emptyState.classList.remove("hidden");
+                    return;
+                }
+                emptyState.classList.add("hidden");
+
+                filtered.forEach(item => {
+                    const tr = document.createElement("tr");
+                    tr.className = "hover:bg-surface-container-low/50 transition-colors";
+
+                    const isResolved = item.status === "Çözüldü";
+
+                    tr.innerHTML = `
+                      <td class="py-4 px-5 align-top">
+                        <div class="font-label-lg text-label-lg text-on-surface">${item.name}</div>
+                        <div class="font-body-sm text-body-sm text-on-surface-variant">${item.email}</div>
+                      </td>
+                      <td class="py-4 px-5 align-top max-w-md">
+                        <div class="font-label-lg text-label-lg text-on-surface">${item.subject}</div>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">${item.description}</p>
+                      </td>
+                      <td class="py-4 px-5 align-top whitespace-nowrap font-body-sm text-body-sm text-on-surface-variant">
+                        ${item.date}
+                      </td>
+                      <td class="py-4 px-5 align-top whitespace-nowrap">
+                        <div class="flex flex-col items-start gap-1">
+                          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm ${getStatusBadgeClasses(item.status)}">
+                            ${item.status}
+                          </span>
+                          <span class="font-label-sm text-label-sm text-on-surface-variant">Öncelik: ${item.priority}</span>
+                        </div>
+                      </td>
+                      <td class="py-4 px-5 align-top text-right whitespace-nowrap">
+                        <div class="inline-flex items-center gap-2">
+                          <button type="button" data-action="detail" data-id="${item.id}" class="px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors">
+                            Detayı Gör
+                          </button>
+                          <button type="button" data-action="resolve" data-id="${item.id}" ${isResolved ? "disabled" : ""} class="px-3 py-1.5 rounded-lg font-label-md text-label-md ${isResolved ? "bg-surface-container-low text-on-surface-variant opacity-60 cursor-not-allowed" : "bg-primary-container text-on-primary hover:opacity-90"} transition-all">
+                            ${isResolved ? "Çözüldü" : "Çözüldü İşaretle"}
+                          </button>
+                        </div>
+                      </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            function openDetailModal(id) {
+                const item = complaints.find(c => c.id === id);
+                if (!item) return;
+                selectedComplaintId = id;
+
+                const badge = document.getElementById("modal-status-badge");
+                badge.className = `inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm ${getStatusBadgeClasses(item.status)}`;
+                badge.textContent = `${item.status} • ${item.priority} Öncelik`;
+
+                document.getElementById("modal-subject").textContent = item.subject;
+                document.getElementById("modal-user").textContent = item.name;
+                document.getElementById("modal-email").textContent = item.email;
+                document.getElementById("modal-date").textContent = item.date;
+                document.getElementById("modal-description").textContent = item.description;
+
+                if (item.status === "Çözüldü") {
+                    modalResolveBtn.classList.add("hidden");
+                } else {
+                    modalResolveBtn.classList.remove("hidden");
+                }
+
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+            }
+
+            function closeDetailModal() {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+                selectedComplaintId = null;
+            }
+
+            function markAsResolved(id) {
+                const item = complaints.find(c => c.id === id);
+                if (!item || item.status === "Çözüldü") return;
+                item.status = "Çözüldü";
+                renderTable();
+            }
+
+            filterTabs.forEach(tab => {
+                tab.addEventListener("click", () => {
+                    activeFilter = tab.dataset.filter;
+                    filterTabs.forEach(t => {
+                        t.classList.remove("bg-primary-container", "text-on-primary");
+                        t.classList.add("bg-surface-container-low", "text-on-surface-variant");
+                    });
+                    tab.classList.remove("bg-surface-container-low", "text-on-surface-variant");
+                    tab.classList.add("bg-primary-container", "text-on-primary");
+                    renderTable();
+                });
+            });
+
+            searchInput.addEventListener("input", e => {
+                searchQuery = e.target.value;
+                renderTable();
+            });
+
+            tbody.addEventListener("click", e => {
+                const btn = e.target.closest("button[data-action]");
+                if (!btn) return;
+                const id = Number(btn.dataset.id);
+                if (btn.dataset.action === "detail") {
+                    openDetailModal(id);
+                } else if (btn.dataset.action === "resolve") {
+                    markAsResolved(id);
+                }
+            });
+
+            closeModalBtn.addEventListener("click", closeDetailModal);
+            modalCloseFooter.addEventListener("click", closeDetailModal);
+            modalResolveBtn.addEventListener("click", () => {
+                if (selectedComplaintId !== null) {
+                    markAsResolved(selectedComplaintId);
+                    closeDetailModal();
+                }
+            });
+
+            modal.addEventListener("click", e => {
+                if (e.target === modal) closeDetailModal();
+            });
+
+            renderTable();
+    </script>
+</body></html>

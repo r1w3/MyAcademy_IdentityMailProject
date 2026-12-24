@@ -4,73 +4,266 @@
     ViewData["Title"] = "Register";
     Layout = null;
 }
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kayıt Ol</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config" data-stitch-original-src="b782ed3aec7b4fae===../../tailwind.config.js">
+            globalThis.tailwind = globalThis.tailwind || {};
+            globalThis.tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        colors: {
+                            'light-primary': '#172027',
+                            'light-on-primary': '#FFFFFF',
+                            'light-primary-container': '#2C353D',
+                            'light-on-primary-container': '#949DA7',
+                            'light-secondary': '#5B5F62',
+                            'light-on-secondary': '#FFFFFF',
+                            'light-secondary-container': '#E0E2E7',
+                            'light-on-secondary-container': '#626568',
+                            'light-tertiary': '#291C11',
+                            'light-on-tertiary': '#FFFFFF',
+                            'light-tertiary-container': '#403125',
+                            'light-on-tertiary-container': '#AE9889',
+                            'light-error': '#BA1A1A',
+                            'light-on-error': '#FFFFFF',
+                            'light-error-container': '#FFDAD6',
+                            'light-on-error-container': '#93000A',
+                            'light-background': '#FCF9F9',
+                            'light-on-background': '#1B1B1C',
+                            'light-surface': '#FCF9F9',
+                            'light-surface-dim': '#DCD9DA',
+                            'light-surface-bright': '#FCF9F9',
+                            'light-surface-container-lowest': '#FFFFFF',
+                            'light-surface-container-low': '#F6F3F3',
+                            'light-surface-container': '#F0EDED',
+                            'light-surface-container-high': '#EAE7E8',
+                            'light-surface-container-highest': '#E4E2E2',
+                            'light-on-surface': '#1B1B1C',
+                            'light-surface-variant': '#E0E2E7',
+                            'light-on-surface-variant': '#44474B',
+                            'light-outline': '#74777B',
+                            'light-outline-variant': '#C4C6CB',
+                            'light-inverse-surface': '#303031',
+                            'light-inverse-on-surface': '#F3F0F0',
+                            'light-inverse-primary': '#BEC7D2',
+                            'light-shadow': '#000000',
+                            'light-scrim': '#000000',
+                            'dark-primary': '#BEC7D2',
+                            'dark-on-primary': '#283139',
+                            'dark-primary-container': '#2C353D',
+                            'dark-on-primary-container': '#949DA7',
+                            'dark-secondary': '#C4C6CB',
+                            'dark-on-secondary': '#2D3134',
+                            'dark-secondary-container': '#44474B',
+                            'dark-on-secondary-container': '#B3B5B9',
+                            'dark-tertiary': '#DAC2B1',
+                            'dark-on-tertiary': '#3C2D22',
+                            'dark-tertiary-container': '#403125',
+                            'dark-on-tertiary-container': '#AE9889',
+                            'dark-error': '#FFB4AB',
+                            'dark-on-error': '#690005',
+                            'dark-error-container': '#93000A',
+                            'dark-on-error-container': '#FFDAD6',
+                            'dark-background': '#131314',
+                            'dark-on-background': '#E4E2E2',
+                            'dark-surface': '#131314',
+                            'dark-surface-dim': '#131314',
+                            'dark-surface-bright': '#39393A',
+                            'dark-surface-container-lowest': '#0E0E0F',
+                            'dark-surface-container-low': '#1B1B1C',
+                            'dark-surface-container': '#1F1F20',
+                            'dark-surface-container-high': '#2A2A2A',
+                            'dark-surface-container-highest': '#353535',
+                            'dark-on-surface': '#E4E2E2',
+                            'dark-surface-variant': '#44474B',
+                            'dark-on-surface-variant': '#C4C6CB',
+                            'dark-outline': '#8E9195',
+                            'dark-outline-variant': '#44474B',
+                            'dark-inverse-surface': '#E4E2E2',
+                            'dark-inverse-on-surface': '#303031',
+                            'dark-inverse-primary': '#565F68',
+                            'dark-shadow': '#000000',
+                            'dark-scrim': '#000000',
+                        },
+                        borderRadius: {
+                            'sm': '6px',
+                            'DEFAULT': '8px',
+                            'md': '12px',
+                            'lg': '16px',
+                            'xl': '24px',
+                            'full': '9999px',
+                        },
+                        spacing: {
+                            'gutter-xs': '4px',
+                            'gutter-sm': '8px',
+                            'gutter-md': '16px',
+                            'gutter-lg': '24px',
+                            'gutter-xl': '32px',
+                            'section': '48px',
+                            'page-margin': '24px',
+                        },
+                        fontFamily: {
+                            'display': ['"Bitter"', 'sans-serif'],
+                            'headline': ['"Bitter"', 'sans-serif'],
+                            'title': ['"Poppins"', 'sans-serif'],
+                            'body': ['"Poppins"', 'sans-serif'],
+                            'label': ['"Poppins"', 'sans-serif'],
+                            'mono': ['"Spline Sans Mono"', 'monospace'],
+                        },
+                        fontSize: {
+                            'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                            'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                            'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+                            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+                            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+                            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+                            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+                            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+                            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+                            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+                        },
+                        transitionDuration: {
+                            'state-change': '120ms',
+                            'surface-enter': '240ms',
+                            'surface-exit': '160ms',
+                        },
+                        transitionDelay: {
+                            'state-change': '0ms',
+                            'surface-enter': '0ms',
+                            'surface-exit': '0ms',
+                        },
+                        transitionTimingFunction: {
+                            'state-change': 'ease-out',
+                            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                        },
+                    },
+                },
+            };
+            if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <style>
+            .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+                display: inline-block;
+                width: 1em;
+                height: 1em;
+                line-height: 1 !important;
+                box-sizing: content-box;
+                overflow: hidden;
+                white-space: nowrap;
+                direction: ltr;
+                vertical-align: middle;
+            }
+
+            [hidden] {
+                display: none !important;
+            }
+    </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4 bg-cover bg-center bg-no-repeat relative"
-      style="background-image: url('https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1920&auto=format&fit=crop');">
-
-    <div class="absolute inset-0 bg-black/10 backdrop-blur-[2px]"></div>
-
-    <div class="relative w-full max-w-lg bg-white/40 backdrop-blur-md rounded-2xl p-8 border border-white/50 shadow-2xl my-8">
-
-        <div class="text-center mb-6">
-            <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Hesap Oluştur</h2>
-            <p class="text-sm text-slate-800 font-medium mt-1">Aramıza katılmak için bilgilerinizi girin</p>
-        </div>
-
-        <form method="post" class="space-y-4">
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-800 uppercase tracking-wider mb-1.5">Ad</label>
-                    <input type="text" asp-for="FirstName" class="w-full px-4 py-2.5 rounded-xl border border-slate-900/20 bg-slate-900/20 text-slate-900 placeholder-slate-600 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white/40 transition duration-200" placeholder="Adınız" required />
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-800 uppercase tracking-wider mb-1.5">Soyad</label>
-                    <input type="text" asp-for="LastName" class="w-full px-4 py-2.5 rounded-xl border border-slate-900/20 bg-slate-900/20 text-slate-900 placeholder-slate-600 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white/40 transition duration-200" placeholder="Soyadınız" required />
-                </div>
+<body class="font-body bg-light-surface text-light-on-surface antialiased">
+    <main class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-2" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <!-- Sol Görsel Paneli -->
+        <aside class="relative hidden lg:flex flex-col justify-end p-section overflow-hidden bg-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTty0taLVZXTBVfRKwYgHaDagpS2ZzrwPV7G0IBVKM2XWs8pgV9Zux-Jufr9_HWbx4EsdX5kZgfpvFOMuC93pWO2RtuDjYsotvUPkQi6EJp1TlKZOsmAWuMBWPAcVj-swQUfGI4tM8DSCo3kRnIP1_YU90ewqA6XCk9gtM3JSryEWcSDYQUclQ30NjuJN1cluI7wZlL1RxIbXm1ddLr0do1JKQ2qisDqicua4ZzUb4cpwQloBduGjNN7KzBg" alt="Minimalist mimari stüdyo" class="absolute inset-0 w-full h-full object-cover object-center" data-stitch-original-src="74b63678d4eeb6bb===../../images/login_split_studio.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-light-scrim/75 via-light-scrim/20 to-transparent" aria-hidden="true"></div>
+            <div class="relative z-10 max-w-md flex flex-col gap-gutter-xs">
+                <p class="font-headline text-headline-lg text-light-on-primary text-balance" data-design-text-token="headline-lg">
+                    Aramıza hoş geldiniz.
+                </p>
+                <p class="font-body text-body-md text-light-on-primary/90 text-pretty" data-design-text-token="body-md">
+                    Birkaç adımda hesabınızı oluşturun ve çalışma alanınıza katılın.
+                </p>
             </div>
+        </aside>
 
-            <div>
-                <label class="block text-xs font-semibold text-slate-800 uppercase tracking-wider mb-1.5">Kullanıcı Adı</label>
-                <input type="text" asp-for="UserName" class="w-full px-4 py-2.5 rounded-xl border border-slate-900/20 bg-slate-900/20 text-slate-900 placeholder-slate-600 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white/40 transition duration-200" placeholder="kullaniciadi" required />
+        <!-- Sağ Form Paneli -->
+        <section class="flex items-center justify-center p-gutter-lg sm:p-gutter-xl bg-light-surface">
+            <div class="w-full max-w-md flex flex-col gap-gutter-lg">
+                <!-- Başlık -->
+                <header class="flex flex-col gap-gutter-xs">
+                    <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Hesap Oluştur</h1>
+                    <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Aramıza katılmak için bilgilerinizi girin</p>
+                </header>
+
+                <!-- Form -->
+                <form method="post" class="flex flex-col gap-gutter-md">
+                    <!-- Ad & Soyad -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Ad</span>
+                            <input type="text" asp-for="FirstName" placeholder="Adınız" required class="w-full px-gutter-md py-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface placeholder-light-on-surface-variant/70 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary transition-colors duration-state-change ease-state-change">
+                        </label>
+
+                        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Soyad</span>
+                            <input type="text" asp-for="LastName" placeholder="Soyadınız" required class="w-full px-gutter-md py-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface placeholder-light-on-surface-variant/70 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary transition-colors duration-state-change ease-state-change">
+                        </label>
+                    </div>
+
+                    <!-- Kullanıcı Adı -->
+                    <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+                        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Kullanıcı Adı</span>
+                        <div class="relative flex items-center">
+                            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">person</span>
+                            <input type="text" asp-for="UserName" placeholder="kullaniciadi" required class="w-full pl-10 pr-gutter-md py-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface placeholder-light-on-surface-variant/70 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary transition-colors duration-state-change ease-state-change">
+                        </div>
+                    </label>
+
+                    <!-- Email -->
+                    <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+                        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email</span>
+                        <div class="relative flex items-center">
+                            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+                            <input type="email" asp-for="Email" placeholder="ornek@email.com" required class="w-full pl-10 pr-gutter-md py-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface placeholder-light-on-surface-variant/70 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary transition-colors duration-state-change ease-state-change">
+                        </div>
+                    </label>
+
+                    <!-- Şifre -->
+                    <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+                        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Şifre</span>
+                        <div class="relative flex items-center">
+                            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
+                            <input type="password" asp-for="Password" placeholder="••••••••" required class="w-full pl-10 pr-gutter-md py-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface placeholder-light-on-surface-variant/70 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary transition-colors duration-state-change ease-state-change">
+                        </div>
+                    </label>
+
+                    <!-- Şifre Tekrarı -->
+                    <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+                        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Şifre Tekrarı</span>
+                        <div class="relative flex items-center">
+                            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
+                            <input type="password" asp-for="ConfirmPassword" placeholder="••••••••" required class="w-full pl-10 pr-gutter-md py-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface placeholder-light-on-surface-variant/70 font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary focus:border-light-primary transition-colors duration-state-change ease-state-change">
+                        </div>
+                    </label>
+
+                    <!-- Doğrulama Mesajı Alanı -->
+                    <div class="font-label text-label-sm text-light-error empty:hidden"></div>
+
+                    <!-- Kayıt Butonu -->
+                    <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary shadow-md hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-transform duration-state-change ease-state-change mt-gutter-xs">
+                        <span class="font-label text-label-lg" data-design-text-token="label-lg">Kayıt Ol</span>
+                    </button>
+                </form>
+
+                <!-- Alt Giriş Linki -->
+                <footer class="pt-gutter-md border-t border-light-outline-variant/60 text-center font-body text-body-md text-light-on-surface-variant">
+                    <span data-design-text-token="body-md">Zaten hesabınız var mı?</span>
+                    <a href="/Auth/Login" class="font-label text-label-lg text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm ml-1" data-design-text-token="label-lg">Giriş Yapın</a>
+                </footer>
             </div>
+        </section>
+    </main>
 
-            <div>
-                <label class="block text-xs font-semibold text-slate-800 uppercase tracking-wider mb-1.5">Email</label>
-                <input type="email" asp-for="Email" class="w-full px-4 py-2.5 rounded-xl border border-slate-900/20 bg-slate-900/20 text-slate-900 placeholder-slate-600 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white/40 transition duration-200" placeholder="ornek@email.com" required />
-            </div>
 
-            <div>
-                <label class="block text-xs font-semibold text-slate-800 uppercase tracking-wider mb-1.5">Şifre</label>
-                <input type="password" asp-for="Password" class="w-full px-4 py-2.5 rounded-xl border border-slate-900/20 bg-slate-900/20 text-slate-900 placeholder-slate-600 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white/40 transition duration-200" placeholder="••••••••" required />
-            </div>
-
-            <div>
-                <label class="block text-xs font-semibold text-slate-800 uppercase tracking-wider mb-1.5">Şifre Tekrarı</label>
-                <input type="password" asp-for="ConfirmPassword" class="w-full px-4 py-2.5 rounded-xl border border-slate-900/20 bg-slate-900/20 text-slate-900 placeholder-slate-600 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white/40 transition duration-200" placeholder="••••••••" required />
-            </div>
-
-            <div class="text-sm font-semibold text-rose-700 empty:hidden">
-                @Html.ValidationSummary()
-            </div>
-
-            <button type="submit" class="w-full py-3.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm rounded-xl shadow-lg hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-slate-900 transition duration-200 active:scale-[0.99] mt-2">
-                Kayıt Ol
-            </button>
-        </form>
-        <div class="mt-6 text-center text-sm font-medium text-slate-800">
-            Zaten hesabınız var mı? <a href="/Auth/Login" class="font-bold hover:underline">Giriş Yapın</a>
-        </div>
-
-    </div>
-
-</body>
-</html>
+</body></html>

@@ -41,6 +41,29 @@ namespace IdentityMail.Web.Controllers
 
             return View(list);
         }
+
+        public async Task<IActionResult> Stats()
+        {
+            var last24 = DateTime.Now.AddHours(-24);
+
+            ViewBag.activeUsers = await _context.Users.CountAsync(x=>!x.isActive);
+            ViewBag.unreadMessages = await _context.UserMessages.CountAsync(x => !x.IsRead);
+            ViewBag.deletedMessages = await _context.UserMessages.CountAsync(x=>!x.IsDeleted);
+            ViewBag.last24hours = await _context.UserMessages.CountAsync(x => x.SendDate >= last24);
+            ViewBag.userCount = await _context.Users.CountAsync();
+            ViewBag.userMessageCount = await _context.UserMessages.CountAsync();
+            return View();
+        }
+
+        public async Task<IActionResult> Reports()
+        {
+
+           
+
+           
+
+            return View();
+        }
         
     }
 }
